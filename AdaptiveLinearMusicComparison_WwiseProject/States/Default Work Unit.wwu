@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WwiseDocument Type="WorkUnit" ID="{B48EEC1A-3438-4081-8D7A-B4073484D90B}" SchemaVersion="133">
+	<States>
+		<WorkUnit Name="Default Work Unit" ID="{B48EEC1A-3438-4081-8D7A-B4073484D90B}" PersistMode="Standalone">
+			<ChildrenList>
+				<StateGroup Name="CombatState" ID="{3747B063-2277-4419-A44C-1456C416F26B}">
+					<PropertyList>
+						<Property Name="DefaultTransitionTime" Type="Real64" Value="2"/>
+					</PropertyList>
+					<ChildrenList>
+						<State Name="None" ID="{7D66D4E7-A38C-455A-9C09-68B7FC57EC67}"/>
+						<State Name="OutOfCombat" ID="{7D1DE9F6-8DA8-4582-B0D4-B23AF18AD63F}"/>
+						<State Name="LightCombat" ID="{43A4D73E-71FB-4AEC-8BCC-3E628B8B8F71}"/>
+						<State Name="MediumCombat" ID="{5AE44C57-83E8-4C7E-93DD-FC07B0E2ADE9}"/>
+						<State Name="HeavyCombat" ID="{4DA1A8FC-7AC4-46CD-A1B1-A8ECDD0780E0}"/>
+					</ChildrenList>
+				</StateGroup>
+			</ChildrenList>
+		</WorkUnit>
+	</States>
+</WwiseDocument>
