@@ -12,4 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c14512000391ca14183bbc1325d5fd26, type: 3}
   m_Name: WwiseLoggerSettings
   m_EditorClassIdentifier: AK.Wwise.Unity.Logging::AK.Wwise.Unity.Logging.WwiseLoggerSettings
-  m_logLevel: 3
+  m_logLevel: 1

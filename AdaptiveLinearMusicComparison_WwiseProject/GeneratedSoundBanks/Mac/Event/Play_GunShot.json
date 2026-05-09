@@ -1,0 +1,48 @@
+{
+ "SoundBanksInfo": {
+  "Platform": "Mac",
+  "BasePlatform": "Mac",
+  "SchemaVersion": "16",
+  "SoundBankVersion": "172",
+  "SoundBanks": [
+   {
+    "Id": "3955959628",
+    "Type": "Event",
+    "GUID": "{229553EF-327B-4957-9085-CDF287DBE561}",
+    "Language": "SFX",
+    "Hash": "{31BFA3E0-0FAA-8C58-8BE7-ADAB8D994095}",
+    "ObjectPath": "Play_GunShot",
+    "ShortName": "Play_GunShot",
+    "Path": "Event/Play_GunShot.bnk",
+    "Media": [
+     {
+      "Id": "868868458",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "GunShot.wav",
+      "Path": "Media/868868458.wem",
+      "CachePath": "68/{68B32A0F-2003-3153-A3C0-FF888E5C3340}.wem"
+     }
+    ],
+    "Events": [
+     {
+      "Id": "3955959628",
+      "Name": "Play_GunShot",
+      "ObjectPath": "\\Events\\SFX Events\\Guns\\Play_GunShot",
+      "GUID": "{229553EF-327B-4957-9085-CDF287DBE561}",
+      "DurationType": "OneShot",
+      "DurationMin": "0.34197924",
+      "DurationMax": "0.36231437",
+      "MediaRefs": [
+       {
+        "Id": "868868458"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "FileHash": "{6198270E-B14B-A4AA-B555-5E69299A2217}"
+ }
+}

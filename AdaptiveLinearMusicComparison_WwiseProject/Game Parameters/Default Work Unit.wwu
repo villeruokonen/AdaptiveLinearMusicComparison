@@ -1,14 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <WwiseDocument Type="WorkUnit" ID="{27FB1EDE-033E-4DF6-8051-6B14246C6DDD}" SchemaVersion="133">
 	<GameParameters>
-		<WorkUnit Name="Default Work Unit" ID="{27FB1EDE-033E-4DF6-8051-6B14246C6DDD}" PersistMode="Standalone">
-			<ChildrenList>
-				<GameParameter Name="CombatIntensity" ID="{B196CE5D-7723-43EE-BD19-092894B207AF}">
-					<PropertyList>
-						<Property Name="InitialValue" Type="Real64" Value="0"/>
-					</PropertyList>
-				</GameParameter>
-			</ChildrenList>
-		</WorkUnit>
+		<WorkUnit Name="Default Work Unit" ID="{27FB1EDE-033E-4DF6-8051-6B14246C6DDD}" PersistMode="Standalone"/>
 	</GameParameters>
 </WwiseDocument>

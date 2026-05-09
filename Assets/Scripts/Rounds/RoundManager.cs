@@ -5,6 +5,7 @@ using UnityEngine.Events;
 
 public class RoundManager : NetworkBehaviour
 {
+
     public int RoundNumber
     {
         get => _roundNumberNV.Value;
@@ -15,7 +16,9 @@ public class RoundManager : NetworkBehaviour
         }
     }
 
-    private NetworkVariable<int> _roundNumberNV = new(1);
+    public int NumLivingEnemies => _spawner.GetNumLivingEnemies();
+
+    private readonly NetworkVariable<int> _roundNumberNV = new(1);
 
     [SerializeField] private SpawnerManager _spawner;
 
@@ -24,7 +27,7 @@ public class RoundManager : NetworkBehaviour
 
     public int GetNumEnemies(int roundNumber)
     {
-        const int baseCount = 16;
+        const int baseCount = 10;
         const float difficulty = 0.077f;
 
         return Mathf.FloorToInt(baseCount * Mathf.Pow(1 + difficulty, roundNumber - 1));

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WwiseDocument Type="WorkUnit" ID="{BF6B59D7-7D58-4552-8C83-B3CC48B48F40}" SchemaVersion="133">
+	<Events>
+		<WorkUnit Name="SFX Events" ID="{BF6B59D7-7D58-4552-8C83-B3CC48B48F40}" PersistMode="Standalone">
+			<ChildrenList>
+				<Folder Name="Guns" ID="{85409007-F14D-4EEA-8F7B-DA477C8A14E3}" ShortID="297830181">
+					<ChildrenList>
+						<Event Name="Play_GunShot" ID="{229553EF-327B-4957-9085-CDF287DBE561}">
+							<ChildrenList>
+								<Action Name="" ID="{5222C3BB-ABA0-4BC5-94A3-BEA05E446723}" ShortID="515483307">
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="GunShot" ID="{370F110E-2F34-4B9F-AB69-CF1036A6FBBE}" WorkUnitID="{D1A7BCC0-6214-4D15-B6E7-F6F4E3A6DE00}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+							</ChildrenList>
+						</Event>
+					</ChildrenList>
+				</Folder>
+			</ChildrenList>
+		</WorkUnit>
+	</Events>
+</WwiseDocument>

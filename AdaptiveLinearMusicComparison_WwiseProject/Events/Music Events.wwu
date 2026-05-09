@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WwiseDocument Type="WorkUnit" ID="{28285F7A-4E21-4C8D-BB0D-036571A3A88E}" SchemaVersion="133">
+	<Events>
+		<WorkUnit Name="Music Events" ID="{28285F7A-4E21-4C8D-BB0D-036571A3A88E}" PersistMode="Standalone">
+			<ChildrenList>
+				<Event Name="Play_Combat01_Vertical" ID="{32B605E4-093E-499C-BBC0-EAC2B0C9D15C}">
+					<ChildrenList>
+						<Action Name="" ID="{DCE0722F-8AD7-4286-92AE-39BC8CA100F7}" ShortID="794635047">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Combat01" ID="{E26FDB7C-0D45-4587-BFFD-A8DA7DA063AA}" WorkUnitID="{E7A64BD7-3631-45F4-BCA1-DFCE3FEB6E4E}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Play_Combat01_Horizontal" ID="{85DBCDEF-B942-4FC4-92BB-DD35B30848B6}">
+					<ChildrenList>
+						<Action Name="" ID="{43F54B0D-0ACF-4349-A0D8-FF9EED2DADCC}" ShortID="921330566">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Combat01 Switch" ID="{0EC632CE-8799-4FA9-8317-C38E1E40CEF7}" WorkUnitID="{E7A64BD7-3631-45F4-BCA1-DFCE3FEB6E4E}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+			</ChildrenList>
+		</WorkUnit>
+	</Events>
+</WwiseDocument>

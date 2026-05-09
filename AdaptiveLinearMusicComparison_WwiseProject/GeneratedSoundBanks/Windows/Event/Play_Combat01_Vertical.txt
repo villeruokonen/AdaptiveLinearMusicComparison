@@ -1,0 +1,13 @@
+Event	ID	Name			Wwise Object Path	Notes
+	189452324	Play_Combat01_Vertical			\Default Work Unit\Play_Combat01_Vertical	
+
+State Group	ID	Name			Wwise Object Path	Notes
+	1071758680	CombatState			\Default Work Unit\CombatState	
+
+State	ID	Name	State Group			Notes
+	36367674	HeavyCombat	CombatState			
+	748895195	None	CombatState			
+	2568376768	MediumCombat	CombatState			
+	2773031252	OutOfCombat	CombatState			
+	3107851135	LightCombat	CombatState			
+

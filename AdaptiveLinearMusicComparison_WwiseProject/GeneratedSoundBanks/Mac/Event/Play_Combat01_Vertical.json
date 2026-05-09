@@ -1,0 +1,84 @@
+{
+ "SoundBanksInfo": {
+  "Platform": "Mac",
+  "BasePlatform": "Mac",
+  "SchemaVersion": "16",
+  "SoundBankVersion": "172",
+  "SoundBanks": [
+   {
+    "Id": "189452324",
+    "Type": "Event",
+    "GUID": "{32B605E4-093E-499C-BBC0-EAC2B0C9D15C}",
+    "Language": "SFX",
+    "Hash": "{8418FA2E-1898-A38A-98C4-C7D57E7C422C}",
+    "ObjectPath": "Play_Combat01_Vertical",
+    "ShortName": "Play_Combat01_Vertical",
+    "Path": "Event/Play_Combat01_Vertical.bnk",
+    "Media": [
+     {
+      "Id": "1570903",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "Combat01 - Drums.wav",
+      "Path": "Media/1570903.wem",
+      "CachePath": "FC/{FC1D3B34-EE77-E06F-3184-EF96AB515910}.wem"
+     },
+     {
+      "Id": "130480399",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "Combat01 - Bass.wav",
+      "Path": "Media/130480399.wem",
+      "CachePath": "6A/{6A479C12-2A15-993C-891C-F01C33FBE748}.wem"
+     },
+     {
+      "Id": "773734884",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "Combat01 - Guitar.wav",
+      "Path": "Media/773734884.wem",
+      "CachePath": "20/{203B3B1D-C806-153A-3533-68952A6CF99F}.wem"
+     },
+     {
+      "Id": "807646220",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "Combat01 - Synths.wav",
+      "Path": "Media/807646220.wem",
+      "CachePath": "F8/{F8E6CF77-C1B4-7FBC-3CA0-D6CC2C0BE992}.wem"
+     }
+    ],
+    "Events": [
+     {
+      "Id": "189452324",
+      "Name": "Play_Combat01_Vertical",
+      "ObjectPath": "\\Events\\Music Events\\Play_Combat01_Vertical",
+      "GUID": "{32B605E4-093E-499C-BBC0-EAC2B0C9D15C}",
+      "DurationType": "OneShot",
+      "DurationMin": "42.666668",
+      "DurationMax": "42.666668",
+      "MediaRefs": [
+       {
+        "Id": "1570903"
+       },
+       {
+        "Id": "130480399"
+       },
+       {
+        "Id": "773734884"
+       },
+       {
+        "Id": "807646220"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "FileHash": "{31890EA8-32C7-7AB2-5F0A-BFA9E3EA9B22}"
+ }
+}

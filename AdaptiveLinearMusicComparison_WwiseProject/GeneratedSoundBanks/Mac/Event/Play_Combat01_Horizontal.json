@@ -1,0 +1,162 @@
+{
+ "SoundBanksInfo": {
+  "Platform": "Mac",
+  "BasePlatform": "Mac",
+  "SchemaVersion": "16",
+  "SoundBankVersion": "172",
+  "SoundBanks": [
+   {
+    "Id": "931963870",
+    "Type": "Event",
+    "GUID": "{85DBCDEF-B942-4FC4-92BB-DD35B30848B6}",
+    "Language": "SFX",
+    "Hash": "{1C25BE80-2210-9A00-F93B-8B666AB711FC}",
+    "ObjectPath": "Play_Combat01_Horizontal",
+    "ShortName": "Play_Combat01_Horizontal",
+    "Path": "Event/Play_Combat01_Horizontal.bnk",
+    "Media": [
+     {
+      "Id": "250277833",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "Combat01 - IntensityLow.wav",
+      "Path": "Media/250277833.wem",
+      "CachePath": "AA/{AAE7F2B2-2B94-E7F2-B03B-6E05E679681E}.wem"
+     },
+     {
+      "Id": "517220526",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "Combat01 - IntensityMedium.wav",
+      "Path": "Media/517220526.wem",
+      "CachePath": "44/{44EF1E23-E64D-6D53-CD10-2CADF59E01FD}.wem"
+     },
+     {
+      "Id": "631848180",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "Combat01 - Extras.wav",
+      "Path": "Media/631848180.wem",
+      "CachePath": "0D/{0D5FA1AF-6AB5-F72F-FB00-8D42FA9975E2}.wem"
+     },
+     {
+      "Id": "723058509",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "Combat01 - IntensityHigh.wav",
+      "Path": "Media/723058509.wem",
+      "CachePath": "EB/{EB0CB8CF-12A2-FDAA-ACF6-1D203B789482}.wem"
+     }
+    ],
+    "Events": [
+     {
+      "Id": "931963870",
+      "Name": "Play_Combat01_Horizontal",
+      "ObjectPath": "\\Events\\Music Events\\Play_Combat01_Horizontal",
+      "GUID": "{85DBCDEF-B942-4FC4-92BB-DD35B30848B6}",
+      "DurationType": "Infinite",
+      "SwitchContainers": [
+       {
+        "SwitchValue": {
+         "GroupType": "State",
+         "GroupId": "1071758680",
+         "Id": "36367674",
+         "GUID": "{4DA1A8FC-7AC4-46CD-A1B1-A8ECDD0780E0}"
+        },
+        "MediaRefs": [
+         {
+          "Id": "723058509"
+         }
+        ]
+       },
+       {
+        "SwitchValue": {
+         "GroupType": "State",
+         "GroupId": "1071758680",
+         "Id": "3107851135",
+         "GUID": "{43A4D73E-71FB-4AEC-8BCC-3E628B8B8F71}"
+        },
+        "MediaRefs": [
+         {
+          "Id": "250277833"
+         }
+        ]
+       },
+       {
+        "SwitchValue": {
+         "GroupType": "State",
+         "GroupId": "1071758680",
+         "Id": "2568376768",
+         "GUID": "{5AE44C57-83E8-4C7E-93DD-FC07B0E2ADE9}"
+        },
+        "MediaRefs": [
+         {
+          "Id": "517220526"
+         }
+        ]
+       },
+       {
+        "SwitchValue": {
+         "GroupType": "State",
+         "GroupId": "1071758680",
+         "Id": "2773031252",
+         "GUID": "{7D1DE9F6-8DA8-4582-B0D4-B23AF18AD63F}"
+        },
+        "MediaRefs": [
+         {
+          "Id": "631848180"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "StateGroups": [
+     {
+      "Id": "1071758680",
+      "Name": "CombatState",
+      "ObjectPath": "\\States\\Default Work Unit\\CombatState",
+      "GUID": "{3747B063-2277-4419-A44C-1456C416F26B}",
+      "States": [
+       {
+        "Id": "36367674",
+        "Name": "HeavyCombat",
+        "ObjectPath": "\\States\\Default Work Unit\\CombatState\\HeavyCombat",
+        "GUID": "{4DA1A8FC-7AC4-46CD-A1B1-A8ECDD0780E0}"
+       },
+       {
+        "Id": "748895195",
+        "Name": "None",
+        "ObjectPath": "\\States\\Default Work Unit\\CombatState\\None",
+        "GUID": "{7D66D4E7-A38C-455A-9C09-68B7FC57EC67}"
+       },
+       {
+        "Id": "2568376768",
+        "Name": "MediumCombat",
+        "ObjectPath": "\\States\\Default Work Unit\\CombatState\\MediumCombat",
+        "GUID": "{5AE44C57-83E8-4C7E-93DD-FC07B0E2ADE9}"
+       },
+       {
+        "Id": "2773031252",
+        "Name": "OutOfCombat",
+        "ObjectPath": "\\States\\Default Work Unit\\CombatState\\OutOfCombat",
+        "GUID": "{7D1DE9F6-8DA8-4582-B0D4-B23AF18AD63F}"
+       },
+       {
+        "Id": "3107851135",
+        "Name": "LightCombat",
+        "ObjectPath": "\\States\\Default Work Unit\\CombatState\\LightCombat",
+        "GUID": "{43A4D73E-71FB-4AEC-8BCC-3E628B8B8F71}"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "FileHash": "{4315C73F-93A1-1AF8-3CBC-C670FEFB00FE}"
+ }
+}
