@@ -49,6 +49,64 @@
 								</Action>
 							</ChildrenList>
 						</Event>
+						<Event Name="Play_SmallEnemy_TakeDamage" ID="{E4B203B8-AA4C-4CBA-AAB1-E129E899FC47}">
+							<ChildrenList>
+								<Action Name="" ID="{22701A26-38B6-4683-B6BC-C74F5EC9C738}" ShortID="734898145">
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="Enemy Damage Squeak Small" ID="{0E9CB60E-9FE4-4DB5-876C-252A1813E046}" WorkUnitID="{D1A7BCC0-6214-4D15-B6E7-F6F4E3A6DE00}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+								<Action Name="" ID="{34BD4219-A900-4D8F-BC6B-39D5E51173CF}" ShortID="342486195">
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="Enemy Damage Impact" ID="{31711C5A-B333-4A48-A69C-626709C49020}" WorkUnitID="{D1A7BCC0-6214-4D15-B6E7-F6F4E3A6DE00}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+							</ChildrenList>
+						</Event>
+						<Event Name="Play_BigEnemy_TakeDamage" ID="{06EC5036-6C9A-4D5E-8FFC-A2D65C5660BB}">
+							<ChildrenList>
+								<Action Name="" ID="{0DF55CF1-6CE3-44E6-86A8-F0EADC859E46}" ShortID="772710983">
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="Enemy Damage Squeak Big" ID="{4A4CFFC0-C425-4A29-8EE3-7394B9844070}" WorkUnitID="{D1A7BCC0-6214-4D15-B6E7-F6F4E3A6DE00}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+								<Action Name="" ID="{3DE23B4A-DB4A-4513-9333-0461E7AA692A}" ShortID="168455197">
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="Enemy Damage Impact" ID="{31711C5A-B333-4A48-A69C-626709C49020}" WorkUnitID="{D1A7BCC0-6214-4D15-B6E7-F6F4E3A6DE00}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+							</ChildrenList>
+						</Event>
+						<Event Name="Play_SmallEnemy_Death" ID="{27005F00-F48D-4152-942B-B89AAA92CC56}">
+							<ChildrenList>
+								<Action Name="" ID="{94BD7F58-34F1-4EEA-A278-6B5A5DC6CC52}" ShortID="742846822">
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="Enemy Death Small" ID="{FE0DF8A5-9C59-4D2D-9A2C-36403E013FD9}" WorkUnitID="{D1A7BCC0-6214-4D15-B6E7-F6F4E3A6DE00}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+							</ChildrenList>
+						</Event>
+						<Event Name="Play_BigEnemy_Death" ID="{5AAAA5C6-EA82-466E-8A6B-F8017347BCB5}">
+							<ChildrenList>
+								<Action Name="" ID="{B80FBF9C-62F4-4326-9537-59E66EA1C805}" ShortID="719726795">
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="Enemy Death Big" ID="{5FFD076A-C474-44F6-9E84-8F999D5902F9}" WorkUnitID="{D1A7BCC0-6214-4D15-B6E7-F6F4E3A6DE00}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+							</ChildrenList>
+						</Event>
 					</ChildrenList>
 				</Folder>
 			</ChildrenList>

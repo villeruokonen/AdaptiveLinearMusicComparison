@@ -13,11 +13,15 @@ namespace AK
 {
     namespace EVENTS
     {
+        static const AkUniqueID PLAY_BIGENEMY_DEATH = 2979729747U;
+        static const AkUniqueID PLAY_BIGENEMY_TAKEDAMAGE = 1172946693U;
         static const AkUniqueID PLAY_COMBAT01_HORIZONTAL = 931963870U;
         static const AkUniqueID PLAY_COMBAT01_VERTICAL = 189452324U;
         static const AkUniqueID PLAY_ENEMY_DEATH = 3046156865U;
         static const AkUniqueID PLAY_ENEMY_TAKEDAMAGE = 2196381583U;
         static const AkUniqueID PLAY_GUNSHOT = 3955959628U;
+        static const AkUniqueID PLAY_SMALLENEMY_DEATH = 3044586746U;
+        static const AkUniqueID PLAY_SMALLENEMY_TAKEDAMAGE = 2098013018U;
     } // namespace EVENTS
 
     namespace STATES

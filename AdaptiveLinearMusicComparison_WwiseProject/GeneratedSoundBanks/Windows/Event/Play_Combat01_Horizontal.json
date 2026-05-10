@@ -10,7 +10,7 @@
     "Type": "Event",
     "GUID": "{85DBCDEF-B942-4FC4-92BB-DD35B30848B6}",
     "Language": "SFX",
-    "Hash": "{6AAA3DCE-E812-50DD-E284-C5314760E4CB}",
+    "Hash": "{F0F6D025-A5BE-BAC0-7C27-0A30D399189B}",
     "ObjectPath": "Play_Combat01_Horizontal",
     "ShortName": "Play_Combat01_Horizontal",
     "Path": "Event/Play_Combat01_Horizontal.bnk",
@@ -43,15 +43,6 @@
       "CachePath": "6C/{6CE0AD19-4687-0C36-E353-E39BB3E198EA}.wem"
      },
      {
-      "Id": "107650488",
-      "Language": "SFX",
-      "Streaming": "false",
-      "Location": "Loose",
-      "ShortName": "Combat01_Transition_LowToMedium_Bass.wav",
-      "Path": "Media/107650488.wem",
-      "CachePath": "63/{63B88F2F-C37F-1A1A-2527-F2816B84971D}.wem"
-     },
-     {
       "Id": "152265566",
       "Language": "SFX",
       "Streaming": "false",
@@ -59,15 +50,6 @@
       "ShortName": "Combat01_Transition_MediumToHigh_Ambient.wav",
       "Path": "Media/152265566.wem",
       "CachePath": "24/{242C35E5-946D-F17B-F07F-54CA2B716587}.wem"
-     },
-     {
-      "Id": "197533983",
-      "Language": "SFX",
-      "Streaming": "false",
-      "Location": "Loose",
-      "ShortName": "Combat01_Transition_LowToMedium_Ambient.wav",
-      "Path": "Media/197533983.wem",
-      "CachePath": "8A/{8A49245B-2EEF-3CF2-E356-F71F569D799F}.wem"
      },
      {
       "Id": "244325027",
@@ -178,15 +160,6 @@
       "CachePath": "76/{76523B2A-97BF-24F9-C9D4-91107D6297E7}.wem"
      },
      {
-      "Id": "915624226",
-      "Language": "SFX",
-      "Streaming": "false",
-      "Location": "Loose",
-      "ShortName": "Combat01_Transition_LowToMedium_Drums.wav",
-      "Path": "Media/915624226.wem",
-      "CachePath": "57/{57BE0300-46E7-E981-FA6E-31BDC64C20F4}.wem"
-     },
-     {
       "Id": "936350728",
       "Language": "SFX",
       "Streaming": "false",
@@ -247,13 +220,7 @@
         "Id": "80125141"
        },
        {
-        "Id": "107650488"
-       },
-       {
         "Id": "152265566"
-       },
-       {
-        "Id": "197533983"
        },
        {
         "Id": "380045803"
@@ -266,9 +233,6 @@
        },
        {
         "Id": "554817099"
-       },
-       {
-        "Id": "915624226"
        },
        {
         "Id": "1012688013"
@@ -341,9 +305,6 @@
          },
          {
           "Id": "774188998"
-         },
-         {
-          "Id": "1045804001"
          }
         ]
        },
@@ -408,6 +369,6 @@
     ]
    }
   ],
-  "FileHash": "{777280A1-230D-F4C1-96E7-534CAE87DC1D}"
+  "FileHash": "{E6C386A0-7823-8B45-7BA1-CC860BE36062}"
  }
 }

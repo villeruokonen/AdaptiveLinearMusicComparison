@@ -10,11 +10,21 @@
     "Type": "User",
     "GUID": "{701ECBBD-9C7B-4030-8CDB-749EE5D1C7B9}",
     "Language": "SFX",
-    "Hash": "{AC376B06-38F8-005A-3C2A-3D210391E81E}",
+    "Hash": "{5FEE247E-8473-CB3B-82D6-3EB59DD7C032}",
     "ObjectPath": "Init",
     "ShortName": "Init",
     "Path": "Init.bnk",
     "Plugins": {
+     "Custom": [
+      {
+       "Id": "736773777",
+       "Name": "Brick_Wall_Minus_1dB_Peak_Fast_Release (Custom)",
+       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\[Effect Slot [0]: (Peak Limiter)]\\Brick_Wall_Minus_1dB_Peak_Fast_Release (Custom)",
+       "GUID": "{6C1CF345-EAFA-4586-A38C-82E48B693795}",
+       "LibName": "Wwise Peak Limiter",
+       "LibId": "7208963"
+      }
+     ],
      "AudioDevices": [
       {
        "Id": "2317455096",
@@ -39,7 +49,14 @@
       "Id": "2246998526",
       "Name": "Main Audio Bus",
       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus",
-      "GUID": "{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}"
+      "GUID": "{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}",
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "736773777"
+        }
+       ]
+      }
      }
     ],
     "StateGroups": [
@@ -84,6 +101,6 @@
     ]
    }
   ],
-  "FileHash": "{0F5EC839-1E14-69E9-AD45-227A1A62B66D}"
+  "FileHash": "{4F8CDF24-2437-8AC8-CF49-8ACD126C65EB}"
  }
 }

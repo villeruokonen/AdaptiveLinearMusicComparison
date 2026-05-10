@@ -584,9 +584,7 @@
 									</MusicCue>
 								</ObjectList>
 								<ObjectList Name="Stingers">
-									<MusicStinger Name="" ID="{05EF7E02-B603-411C-8FD7-7090F65AA4FF}">
-										<ReferenceList/>
-									</MusicStinger>
+									<MusicStinger Name="" ID="{05EF7E02-B603-411C-8FD7-7090F65AA4FF}"/>
 								</ObjectList>
 							</ObjectLists>
 						</MusicSegment>
@@ -660,9 +658,7 @@
 									</MusicCue>
 								</ObjectList>
 								<ObjectList Name="Stingers">
-									<MusicStinger Name="" ID="{11905E68-30EB-4FE5-ADFF-FFB4198DA99D}">
-										<ReferenceList/>
-									</MusicStinger>
+									<MusicStinger Name="" ID="{11905E68-30EB-4FE5-ADFF-FFB4198DA99D}"/>
 								</ObjectList>
 							</ObjectLists>
 						</MusicSegment>
@@ -690,9 +686,9 @@
 											<ChildrenList>
 												<MusicTransition Name="Transition" ID="{D2C59A7F-AE80-491D-8430-375ECA9401A0}">
 													<PropertyList>
-														<Property Name="DestinationJumpPositionPreset" Type="int16" Value="1"/>
-														<Property Name="DestinationPlaylistJumpTo" Type="int16" Value="1"/>
+														<Property Name="EnableSourceFadeOut" Type="bool" Value="True"/>
 														<Property Name="ExitSourceAt" Type="int16" Value="2"/>
+														<Property Name="PlayDestinationPreEntry" Type="bool" Value="False"/>
 														<Property Name="PlayTransitionPostExit" Type="bool" Value="False"/>
 														<Property Name="PlayTransitionPreEntry" Type="bool" Value="False"/>
 													</PropertyList>
@@ -702,8 +698,8 @@
 															<MusicFade Name="Source Fade-out" ID="{EAF22FDD-F53F-4CC6-B870-68D604C27235}">
 																<PropertyList>
 																	<Property Name="FadeCurve" Type="int16" Value="1"/>
-																	<Property Name="FadeOffset" Type="Real64" Value="0.5"/>
-																	<Property Name="FadeTime" Type="Real64" Value="0.5"/>
+																	<Property Name="FadeOffset" Type="Real64" Value="0.3"/>
+																	<Property Name="FadeTime" Type="Real64" Value="0.3"/>
 																	<Property Name="FadeType" Type="int16" Value="1"/>
 																</PropertyList>
 															</MusicFade>
@@ -712,8 +708,8 @@
 															<MusicFade Name="Destination Fade-in" ID="{99386E9B-7E23-4522-B413-AB174D2EC29B}">
 																<PropertyList>
 																	<Property Name="FadeCurve" Type="int16" Value="1"/>
-																	<Property Name="FadeOffset" Type="Real64" Value="-0.5"/>
-																	<Property Name="FadeTime" Type="Real64" Value="0.5"/>
+																	<Property Name="FadeOffset" Type="Real64" Value="0.3"/>
+																	<Property Name="FadeTime" Type="Real64" Value="0.3"/>
 																</PropertyList>
 															</MusicFade>
 														</DestinationFadeIn>
@@ -722,10 +718,11 @@
 												<MusicTransition Name="Transition" ID="{1BA268E8-6BAE-418F-A8A6-7E73B60B4E1D}">
 													<PropertyList>
 														<Property Name="DestinationContextType" Type="int16" Value="2"/>
+														<Property Name="EnableDestinationFadeIn" Type="bool" Value="True"/>
+														<Property Name="EnableSourceFadeOut" Type="bool" Value="True"/>
 														<Property Name="ExitSourceAt" Type="int16" Value="2"/>
 														<Property Name="PlaySourcePostExit" Type="bool" Value="False"/>
 														<Property Name="SourceContextType" Type="int16" Value="2"/>
-														<Property Name="UseTransitionObject" Type="bool" Value="True"/>
 													</PropertyList>
 													<ReferenceList>
 														<Reference Name="DestinationContextObject">
@@ -736,9 +733,35 @@
 														</Reference>
 													</ReferenceList>
 													<TransitionInfo>
-														<TransitionObjectRef Name="Combat01 Low To Medium" ID="{7A0D54F6-D7F9-4671-909F-7F1AF9331FCB}" WorkUnitID="{E7A64BD7-3631-45F4-BCA1-DFCE3FEB6E4E}"/>
 														<TransitionFadeIn>
 															<MusicFade Name="Transition Fade-in" ID="{5623FDB2-4117-4684-B8FC-E571863A9AF9}">
+																<PropertyList>
+																	<Property Name="FadeTime" Type="Real64" Value="0.2"/>
+																</PropertyList>
+															</MusicFade>
+														</TransitionFadeIn>
+													</TransitionInfo>
+												</MusicTransition>
+												<MusicTransition Name="Transition" ID="{8E2C4DC2-431A-4251-83E4-73179073FFD9}">
+													<PropertyList>
+														<Property Name="DestinationContextType" Type="int16" Value="2"/>
+														<Property Name="EnableDestinationFadeIn" Type="bool" Value="True"/>
+														<Property Name="EnableSourceFadeOut" Type="bool" Value="True"/>
+														<Property Name="ExitSourceAt" Type="int16" Value="2"/>
+														<Property Name="PlaySourcePostExit" Type="bool" Value="False"/>
+														<Property Name="SourceContextType" Type="int16" Value="2"/>
+													</PropertyList>
+													<ReferenceList>
+														<Reference Name="DestinationContextObject">
+															<ObjectRef Name="Combat01 - No Intensity" ID="{D1FD6373-83D1-4757-8221-9CB4F15EDCAD}" WorkUnitID="{E7A64BD7-3631-45F4-BCA1-DFCE3FEB6E4E}"/>
+														</Reference>
+														<Reference Name="SourceContextObject">
+															<ObjectRef Name="Combat01 - Low Intensity" ID="{B56621D8-0B23-48DC-9572-85227CA8C003}" WorkUnitID="{E7A64BD7-3631-45F4-BCA1-DFCE3FEB6E4E}"/>
+														</Reference>
+													</ReferenceList>
+													<TransitionInfo>
+														<TransitionFadeIn>
+															<MusicFade Name="Transition Fade-in" ID="{57745E14-AD35-4B19-BD93-266D1A1A577D}">
 																<PropertyList>
 																	<Property Name="FadeTime" Type="Real64" Value="0.2"/>
 																</PropertyList>
@@ -749,6 +772,8 @@
 												<MusicTransition Name="Transition" ID="{4D735C5C-9307-429D-B2C0-8A9199B602D2}">
 													<PropertyList>
 														<Property Name="DestinationContextType" Type="int16" Value="2"/>
+														<Property Name="EnableDestinationFadeIn" Type="bool" Value="True"/>
+														<Property Name="EnableSourceFadeOut" Type="bool" Value="True"/>
 														<Property Name="ExitSourceAt" Type="int16" Value="2"/>
 														<Property Name="PlaySourcePostExit" Type="bool" Value="False"/>
 														<Property Name="SourceContextType" Type="int16" Value="2"/>
@@ -763,7 +788,7 @@
 														</Reference>
 													</ReferenceList>
 													<TransitionInfo>
-														<TransitionObjectRef Name="Combat01 Low To Medium" ID="{7A0D54F6-D7F9-4671-909F-7F1AF9331FCB}" WorkUnitID="{E7A64BD7-3631-45F4-BCA1-DFCE3FEB6E4E}"/>
+														<TransitionObjectRef Name="Combat01 Medium To High" ID="{FD41A278-F086-40A7-A2E8-7535C7B6803E}" WorkUnitID="{E7A64BD7-3631-45F4-BCA1-DFCE3FEB6E4E}"/>
 														<TransitionFadeIn>
 															<MusicFade Name="Transition Fade-in" ID="{C797112F-0426-42EB-BF56-644296D0AF5B}">
 																<PropertyList>
@@ -775,20 +800,49 @@
 												</MusicTransition>
 												<MusicTransition Name="Transition" ID="{4B3FD745-81E1-47F6-9A2D-5BCA108C0384}">
 													<PropertyList>
-														<Property Name="ExitSourceAt" Type="int16" Value="2"/>
+														<Property Name="DestinationContextType" Type="int16" Value="2"/>
+														<Property Name="EnableDestinationFadeIn" Type="bool" Value="True"/>
+														<Property Name="EnableSourceFadeOut" Type="bool" Value="True"/>
 														<Property Name="PlaySourcePostExit" Type="bool" Value="False"/>
 														<Property Name="SourceContextType" Type="int16" Value="2"/>
-														<Property Name="UseTransitionObject" Type="bool" Value="True"/>
 													</PropertyList>
 													<ReferenceList>
+														<Reference Name="DestinationContextObject">
+															<ObjectRef Name="Combat01 - Low Intensity" ID="{B56621D8-0B23-48DC-9572-85227CA8C003}" WorkUnitID="{E7A64BD7-3631-45F4-BCA1-DFCE3FEB6E4E}"/>
+														</Reference>
 														<Reference Name="SourceContextObject">
 															<ObjectRef Name="Combat01 - Medium Intensity" ID="{8F53A3DB-469A-43F7-9ACE-F7809AB57ABD}" WorkUnitID="{E7A64BD7-3631-45F4-BCA1-DFCE3FEB6E4E}"/>
 														</Reference>
 													</ReferenceList>
 													<TransitionInfo>
-														<TransitionObjectRef Name="Combat01 Medium To High" ID="{FD41A278-F086-40A7-A2E8-7535C7B6803E}" WorkUnitID="{E7A64BD7-3631-45F4-BCA1-DFCE3FEB6E4E}"/>
 														<TransitionFadeIn>
 															<MusicFade Name="Transition Fade-in" ID="{A04E0279-7BAC-4FD6-AE0F-6725E088DFAC}">
+																<PropertyList>
+																	<Property Name="FadeTime" Type="Real64" Value="0.2"/>
+																</PropertyList>
+															</MusicFade>
+														</TransitionFadeIn>
+													</TransitionInfo>
+												</MusicTransition>
+												<MusicTransition Name="Transition" ID="{034B25C5-5DE8-415E-8BD2-B587E4921ED8}">
+													<PropertyList>
+														<Property Name="DestinationContextType" Type="int16" Value="2"/>
+														<Property Name="EnableDestinationFadeIn" Type="bool" Value="True"/>
+														<Property Name="EnableSourceFadeOut" Type="bool" Value="True"/>
+														<Property Name="PlaySourcePostExit" Type="bool" Value="False"/>
+														<Property Name="SourceContextType" Type="int16" Value="2"/>
+													</PropertyList>
+													<ReferenceList>
+														<Reference Name="DestinationContextObject">
+															<ObjectRef Name="Combat01 - No Intensity" ID="{D1FD6373-83D1-4757-8221-9CB4F15EDCAD}" WorkUnitID="{E7A64BD7-3631-45F4-BCA1-DFCE3FEB6E4E}"/>
+														</Reference>
+														<Reference Name="SourceContextObject">
+															<ObjectRef Name="Combat01 - Medium Intensity" ID="{8F53A3DB-469A-43F7-9ACE-F7809AB57ABD}" WorkUnitID="{E7A64BD7-3631-45F4-BCA1-DFCE3FEB6E4E}"/>
+														</Reference>
+													</ReferenceList>
+													<TransitionInfo>
+														<TransitionFadeIn>
+															<MusicFade Name="Transition Fade-in" ID="{E27AF36C-00F2-40D6-B482-8076ACE8014B}">
 																<PropertyList>
 																	<Property Name="FadeTime" Type="Real64" Value="0.2"/>
 																</PropertyList>
@@ -825,11 +879,17 @@
 												</MusicTransition>
 												<MusicTransition Name="Transition" ID="{70525016-4A50-49F7-9C15-6545D725269C}">
 													<PropertyList>
+														<Property Name="DestinationContextType" Type="int16" Value="2"/>
+														<Property Name="EnableDestinationFadeIn" Type="bool" Value="True"/>
+														<Property Name="EnableSourceFadeOut" Type="bool" Value="True"/>
 														<Property Name="ExitSourceAt" Type="int16" Value="2"/>
 														<Property Name="SourceContextType" Type="int16" Value="2"/>
 														<Property Name="UseTransitionObject" Type="bool" Value="True"/>
 													</PropertyList>
 													<ReferenceList>
+														<Reference Name="DestinationContextObject">
+															<ObjectRef Name="Combat01 - Low Intensity" ID="{B56621D8-0B23-48DC-9572-85227CA8C003}" WorkUnitID="{E7A64BD7-3631-45F4-BCA1-DFCE3FEB6E4E}"/>
+														</Reference>
 														<Reference Name="SourceContextObject">
 															<ObjectRef Name="Combat01 - High Intensity" ID="{C582D362-24EF-42C2-AA02-B1D41D063F8C}" WorkUnitID="{E7A64BD7-3631-45F4-BCA1-DFCE3FEB6E4E}"/>
 														</Reference>
@@ -838,6 +898,64 @@
 														<TransitionObjectRef Name="Combat01 High Out" ID="{08361E68-180C-4D04-8E6D-FF2665AE8962}" WorkUnitID="{E7A64BD7-3631-45F4-BCA1-DFCE3FEB6E4E}"/>
 														<TransitionFadeIn>
 															<MusicFade Name="Transition Fade-in" ID="{E1290722-1126-43D4-8761-6E0CDB28628E}">
+																<PropertyList>
+																	<Property Name="FadeTime" Type="Real64" Value="0.2"/>
+																</PropertyList>
+															</MusicFade>
+														</TransitionFadeIn>
+													</TransitionInfo>
+												</MusicTransition>
+												<MusicTransition Name="Transition" ID="{A0D9C3A9-AA00-4B0B-A2DA-747BE2D942F7}">
+													<PropertyList>
+														<Property Name="DestinationContextType" Type="int16" Value="2"/>
+														<Property Name="EnableDestinationFadeIn" Type="bool" Value="True"/>
+														<Property Name="EnableSourceFadeOut" Type="bool" Value="True"/>
+														<Property Name="ExitSourceAt" Type="int16" Value="2"/>
+														<Property Name="SourceContextType" Type="int16" Value="2"/>
+														<Property Name="UseTransitionObject" Type="bool" Value="True"/>
+													</PropertyList>
+													<ReferenceList>
+														<Reference Name="DestinationContextObject">
+															<ObjectRef Name="Combat01 - No Intensity" ID="{D1FD6373-83D1-4757-8221-9CB4F15EDCAD}" WorkUnitID="{E7A64BD7-3631-45F4-BCA1-DFCE3FEB6E4E}"/>
+														</Reference>
+														<Reference Name="SourceContextObject">
+															<ObjectRef Name="Combat01 - High Intensity" ID="{C582D362-24EF-42C2-AA02-B1D41D063F8C}" WorkUnitID="{E7A64BD7-3631-45F4-BCA1-DFCE3FEB6E4E}"/>
+														</Reference>
+													</ReferenceList>
+													<TransitionInfo>
+														<TransitionObjectRef Name="Combat01 High Out" ID="{08361E68-180C-4D04-8E6D-FF2665AE8962}" WorkUnitID="{E7A64BD7-3631-45F4-BCA1-DFCE3FEB6E4E}"/>
+														<TransitionFadeIn>
+															<MusicFade Name="Transition Fade-in" ID="{80524341-37BE-465F-9B30-E8EA7A08FE0D}">
+																<PropertyList>
+																	<Property Name="FadeTime" Type="Real64" Value="0.2"/>
+																</PropertyList>
+															</MusicFade>
+														</TransitionFadeIn>
+													</TransitionInfo>
+												</MusicTransition>
+												<MusicTransition Name="Transition" ID="{540AA163-44E0-43DD-AD47-3D1B981F7F50}">
+													<PropertyList>
+														<Property Name="DestinationContextType" Type="int16" Value="2"/>
+														<Property Name="DestinationPlaylistJumpTo" Type="int16" Value="1"/>
+														<Property Name="EnableDestinationFadeIn" Type="bool" Value="True"/>
+														<Property Name="EnableSourceFadeOut" Type="bool" Value="True"/>
+														<Property Name="ExitSourceAt" Type="int16" Value="2"/>
+														<Property Name="PlaySourcePostExit" Type="bool" Value="False"/>
+														<Property Name="SourceContextType" Type="int16" Value="2"/>
+														<Property Name="UseTransitionObject" Type="bool" Value="True"/>
+													</PropertyList>
+													<ReferenceList>
+														<Reference Name="DestinationContextObject">
+															<ObjectRef Name="Combat01 - Medium Intensity" ID="{8F53A3DB-469A-43F7-9ACE-F7809AB57ABD}" WorkUnitID="{E7A64BD7-3631-45F4-BCA1-DFCE3FEB6E4E}"/>
+														</Reference>
+														<Reference Name="SourceContextObject">
+															<ObjectRef Name="Combat01 - High Intensity" ID="{C582D362-24EF-42C2-AA02-B1D41D063F8C}" WorkUnitID="{E7A64BD7-3631-45F4-BCA1-DFCE3FEB6E4E}"/>
+														</Reference>
+													</ReferenceList>
+													<TransitionInfo>
+														<TransitionObjectRef Name="Combat01 High Out" ID="{08361E68-180C-4D04-8E6D-FF2665AE8962}" WorkUnitID="{E7A64BD7-3631-45F4-BCA1-DFCE3FEB6E4E}"/>
+														<TransitionFadeIn>
+															<MusicFade Name="Transition Fade-in" ID="{009D98C5-A30F-42AE-BEF3-DC3BCAEF3006}">
 																<PropertyList>
 																	<Property Name="FadeTime" Type="Real64" Value="0.2"/>
 																</PropertyList>
@@ -1220,6 +1338,13 @@
 									</ChildrenList>
 								</MusicPlaylistContainer>
 								<MusicPlaylistContainer Name="Combat01 - Low Intensity" ID="{B56621D8-0B23-48DC-9572-85227CA8C003}" ShortID="1004307770">
+									<PropertyList>
+										<Property Name="Lowpass" Type="int16">
+											<ValueList>
+												<Value>27</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
 									<ReferenceList>
 										<Reference Name="Conversion">
 											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{7FD67484-84D6-413D-B99F-D35304828D7F}"/>
@@ -1426,8 +1551,8 @@
 																			<PropertyList>
 																				<Property Name="BeginTrimOffset" Type="Real64" Value="5333.33333333333"/>
 																				<Property Name="EndTrimOffset" Type="Real64" Value="10666.6666666667"/>
-																				<Property Name="FadeInMode" Type="int16" Value="0"/>
-																				<Property Name="FadeOutMode" Type="int16" Value="0"/>
+																				<Property Name="FadeInDuration" Type="Real64" Value="50.2745950669428"/>
+																				<Property Name="FadeOutDuration" Type="Real64" Value="70.38443309372"/>
 																				<Property Name="PlayAt" Type="Real64" Value="-5333.33333333333"/>
 																			</PropertyList>
 																			<AudioSourceRef Name="Combat01_LowIntensity_Bass" ID="{0C037371-055E-4B42-9C6D-DA15553C3B7F}"/>
@@ -1663,7 +1788,7 @@
 																			<PropertyList>
 																				<Property Name="BeginTrimOffset" Type="Real64" Value="2.38742359215394E-12"/>
 																				<Property Name="EndTrimOffset" Type="Real64" Value="5333.33333333334"/>
-																				<Property Name="FadeInMode" Type="int16" Value="0"/>
+																				<Property Name="FadeInDuration" Type="Real64" Value="108.94209079465"/>
 																				<Property Name="FadeOutMode" Type="int16" Value="0"/>
 																				<Property Name="PlayAt" Type="Real64" Value="-1.81898940354586E-12"/>
 																			</PropertyList>
@@ -1768,8 +1893,8 @@
 																			<PropertyList>
 																				<Property Name="BeginTrimOffset" Type="Real64" Value="2.38742359215394E-12"/>
 																				<Property Name="EndTrimOffset" Type="Real64" Value="5333.33333333334"/>
-																				<Property Name="FadeInMode" Type="int16" Value="0"/>
-																				<Property Name="FadeOutMode" Type="int16" Value="0"/>
+																				<Property Name="FadeInDuration" Type="Real64" Value="108.942090794649"/>
+																				<Property Name="FadeOutDuration" Type="Real64" Value="74.4089138683489"/>
 																				<Property Name="PlayAt" Type="Real64" Value="-1.81898940354586E-12"/>
 																			</PropertyList>
 																			<AudioSourceRef Name="Combat01_LowIntensity_Bass" ID="{BB4C7B97-24BC-41B0-A883-639E7A0C5C79}"/>
@@ -1839,111 +1964,6 @@
 														</ObjectList>
 													</ObjectLists>
 												</MusicTrack>
-												<MusicTrack Name="Combat01_LowIntensity_Drums" ID="{12DD1F6E-8A4D-4E3C-A83F-8045109415D0}" ShortID="412833059">
-													<ReferenceList>
-														<Reference Name="OutputBus">
-															<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{9FA08318-4B9F-4D79-9D78-3589FF1DC65A}"/>
-														</Reference>
-														<Reference Name="TransitionRoot">
-															<Custom>
-																<MusicTransition Name="Root" ID="{1B5F1B04-0481-4B65-8C8E-38C5943FE561}">
-																	<PropertyList>
-																		<Property Name="IsFolder" Type="bool" Value="True"/>
-																	</PropertyList>
-																	<TransitionInfo/>
-																</MusicTransition>
-															</Custom>
-														</Reference>
-													</ReferenceList>
-													<ChildrenList>
-														<AudioFileSource Name="Combat01_LowIntensity_Drums" ID="{69D01773-84F2-4F34-8EAA-6E1021E3CA74}">
-															<Language>SFX</Language>
-															<AudioFile>Combat01_LowIntensity_Drums.wav</AudioFile>
-															<MediaIDList>
-																<MediaID ID="507997418"/>
-															</MediaIDList>
-														</AudioFileSource>
-													</ChildrenList>
-													<ObjectLists>
-														<ObjectList Name="Sequences">
-															<MusicTrackSequence Name="" ID="{BEBFC698-5508-48A4-BD7D-710812ECBAE7}">
-																<ObjectLists>
-																	<ObjectList Name="Clips">
-																		<MusicClip Name="Combat01_LowIntensity_Drums" ID="{EFC7EFD3-A09A-4B46-B1DD-D38340D22375}">
-																			<PropertyList>
-																				<Property Name="BeginTrimOffset" Type="Real64" Value="2.38742359215394E-12"/>
-																				<Property Name="EndTrimOffset" Type="Real64" Value="5333.33333333334"/>
-																				<Property Name="FadeInMode" Type="int16" Value="0"/>
-																				<Property Name="FadeOutMode" Type="int16" Value="0"/>
-																				<Property Name="PlayAt" Type="Real64" Value="-1.81898940354586E-12"/>
-																			</PropertyList>
-																			<AudioSourceRef Name="Combat01_LowIntensity_Drums" ID="{69D01773-84F2-4F34-8EAA-6E1021E3CA74}"/>
-																			<PropertyCurveList>
-																				<PropertyCurve PropertyName="Highpass">
-																					<Curve Name="" ID="{DED34162-AD90-4803-9EB7-D7E15E2744C0}">
-																						<PropertyList>
-																							<Property Name="Flags" Type="int32" Value="1"/>
-																						</PropertyList>
-																						<PointList>
-																							<Point>
-																								<XPos>0</XPos>
-																								<YPos>0</YPos>
-																								<Flags>5</Flags>
-																							</Point>
-																							<Point>
-																								<XPos>5.33333</XPos>
-																								<YPos>0</YPos>
-																								<Flags>37</Flags>
-																							</Point>
-																						</PointList>
-																					</Curve>
-																				</PropertyCurve>
-																				<PropertyCurve PropertyName="Lowpass">
-																					<Curve Name="" ID="{9280CAD8-C71C-4688-9103-0766D111EDC6}">
-																						<PropertyList>
-																							<Property Name="Flags" Type="int32" Value="1"/>
-																						</PropertyList>
-																						<PointList>
-																							<Point>
-																								<XPos>0</XPos>
-																								<YPos>0</YPos>
-																								<Flags>5</Flags>
-																							</Point>
-																							<Point>
-																								<XPos>5.33333</XPos>
-																								<YPos>0</YPos>
-																								<Flags>37</Flags>
-																							</Point>
-																						</PointList>
-																					</Curve>
-																				</PropertyCurve>
-																				<PropertyCurve PropertyName="Volume">
-																					<Curve Name="" ID="{DC307C1D-1087-41A0-90D8-74CD7C146870}">
-																						<PropertyList>
-																							<Property Name="Flags" Type="int32" Value="3"/>
-																						</PropertyList>
-																						<PointList>
-																							<Point>
-																								<XPos>0</XPos>
-																								<YPos>0</YPos>
-																								<Flags>5</Flags>
-																							</Point>
-																							<Point>
-																								<XPos>5.33333</XPos>
-																								<YPos>0</YPos>
-																								<Flags>37</Flags>
-																							</Point>
-																						</PointList>
-																					</Curve>
-																				</PropertyCurve>
-																			</PropertyCurveList>
-																		</MusicClip>
-																	</ObjectList>
-																</ObjectLists>
-															</MusicTrackSequence>
-														</ObjectList>
-													</ObjectLists>
-												</MusicTrack>
 											</ChildrenList>
 											<ObjectLists>
 												<ObjectList Name="Cues">
@@ -1960,6 +1980,13 @@
 									</ChildrenList>
 								</MusicPlaylistContainer>
 								<MusicPlaylistContainer Name="Combat01 - Medium Intensity" ID="{8F53A3DB-469A-43F7-9ACE-F7809AB57ABD}" ShortID="882244204">
+									<PropertyList>
+										<Property Name="Lowpass" Type="int16">
+											<ValueList>
+												<Value>25</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
 									<ReferenceList>
 										<Reference Name="Conversion">
 											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{7FD67484-84D6-413D-B99F-D35304828D7F}"/>
@@ -1971,13 +1998,13 @@
 											<Custom>
 												<MusicPlaylistItem Name="" ID="{77581DE9-F54E-4953-B90D-77E386147B1C}" ShortID="1016449575">
 													<ChildrenList>
-														<MusicPlaylistItem Name="" ID="{619AA02F-3AAC-4942-A818-78BB9727C617}" ShortID="181077714">
+														<MusicPlaylistItem Name="" ID="{90E387A4-B6D4-48AF-A695-C3A279BB8A45}" ShortID="1043058638">
 															<PropertyList>
 																<Property Name="PlaylistItemType" Type="int16" Value="1"/>
 															</PropertyList>
 															<ReferenceList>
 																<Reference Name="Segment">
-																	<ObjectRef Name="Combat01 - Medium Intensity Intro" ID="{6D5E864F-7196-4A49-A093-40AA7B42243F}" WorkUnitID="{E7A64BD7-3631-45F4-BCA1-DFCE3FEB6E4E}"/>
+																	<ObjectRef Name="Combat01 - Medium Intensity Intro" ID="{26987B50-752D-4580-9EB1-A054713B4006}" WorkUnitID="{E7A64BD7-3631-45F4-BCA1-DFCE3FEB6E4E}"/>
 																</Reference>
 															</ReferenceList>
 														</MusicPlaylistItem>
@@ -2061,7 +2088,6 @@
 																			<PropertyList>
 																				<Property Name="BeginTrimOffset" Type="Real64" Value="5333.33333333333"/>
 																				<Property Name="EndTrimOffset" Type="Real64" Value="10666.6666666667"/>
-																				<Property Name="FadeInMode" Type="int16" Value="0"/>
 																				<Property Name="FadeOutMode" Type="int16" Value="0"/>
 																				<Property Name="PlayAt" Type="Real64" Value="-5333.33333333333"/>
 																			</PropertyList>
@@ -2166,7 +2192,6 @@
 																			<PropertyList>
 																				<Property Name="BeginTrimOffset" Type="Real64" Value="5333.33333333333"/>
 																				<Property Name="EndTrimOffset" Type="Real64" Value="10666.6666666667"/>
-																				<Property Name="FadeInMode" Type="int16" Value="0"/>
 																				<Property Name="FadeOutMode" Type="int16" Value="0"/>
 																				<Property Name="PlayAt" Type="Real64" Value="-5333.33333333333"/>
 																			</PropertyList>
@@ -2342,118 +2367,6 @@
 														</ObjectList>
 													</ObjectLists>
 												</MusicTrack>
-												<MusicTrack Name="Combat01_HighIntensity_Drums" ID="{815D39CD-6FC3-4824-A8E5-34DEEF42E6D2}" ShortID="397097004">
-													<PropertyList>
-														<Property Name="Volume" Type="Real64">
-															<ValueList>
-																<Value>-2</Value>
-															</ValueList>
-														</Property>
-													</PropertyList>
-													<ReferenceList>
-														<Reference Name="OutputBus">
-															<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{9FA08318-4B9F-4D79-9D78-3589FF1DC65A}"/>
-														</Reference>
-														<Reference Name="TransitionRoot">
-															<Custom>
-																<MusicTransition Name="Root" ID="{1701372A-F665-4A74-B4B5-13E5FED74EBC}">
-																	<PropertyList>
-																		<Property Name="IsFolder" Type="bool" Value="True"/>
-																	</PropertyList>
-																	<TransitionInfo/>
-																</MusicTransition>
-															</Custom>
-														</Reference>
-													</ReferenceList>
-													<ChildrenList>
-														<AudioFileSource Name="Combat01_HighIntensity_Drums" ID="{9755E348-6BAF-48AE-B8D6-489D6F0C1716}">
-															<Language>SFX</Language>
-															<AudioFile>Combat01_HighIntensity_Drums.wav</AudioFile>
-															<MediaIDList>
-																<MediaID ID="1045804001"/>
-															</MediaIDList>
-														</AudioFileSource>
-													</ChildrenList>
-													<ObjectLists>
-														<ObjectList Name="Sequences">
-															<MusicTrackSequence Name="" ID="{4EE423FE-F86B-4834-AF16-F33BC7BFDB09}">
-																<ObjectLists>
-																	<ObjectList Name="Clips">
-																		<MusicClip Name="Combat01_HighIntensity_Drums" ID="{00E65507-83B1-4F2B-AE90-A1D3931DBB66}">
-																			<PropertyList>
-																				<Property Name="BeginTrimOffset" Type="Real64" Value="2666.66666666666"/>
-																				<Property Name="EndTrimOffset" Type="Real64" Value="7999.99999999999"/>
-																				<Property Name="FadeInMode" Type="int16" Value="0"/>
-																				<Property Name="FadeOutMode" Type="int16" Value="0"/>
-																				<Property Name="PlayAt" Type="Real64" Value="-2666.66666666666"/>
-																			</PropertyList>
-																			<AudioSourceRef Name="Combat01_HighIntensity_Drums" ID="{9755E348-6BAF-48AE-B8D6-489D6F0C1716}"/>
-																			<PropertyCurveList>
-																				<PropertyCurve PropertyName="Highpass">
-																					<Curve Name="" ID="{B377999D-1651-4467-9AD0-C1B32EFEF314}">
-																						<PropertyList>
-																							<Property Name="Flags" Type="int32" Value="1"/>
-																						</PropertyList>
-																						<PointList>
-																							<Point>
-																								<XPos>2.66667</XPos>
-																								<YPos>0</YPos>
-																								<Flags>5</Flags>
-																							</Point>
-																							<Point>
-																								<XPos>8</XPos>
-																								<YPos>0</YPos>
-																								<Flags>37</Flags>
-																							</Point>
-																						</PointList>
-																					</Curve>
-																				</PropertyCurve>
-																				<PropertyCurve PropertyName="Lowpass">
-																					<Curve Name="" ID="{D4351D16-86F8-4E3E-8733-F817A735915F}">
-																						<PropertyList>
-																							<Property Name="Flags" Type="int32" Value="1"/>
-																						</PropertyList>
-																						<PointList>
-																							<Point>
-																								<XPos>2.66667</XPos>
-																								<YPos>0</YPos>
-																								<Flags>5</Flags>
-																							</Point>
-																							<Point>
-																								<XPos>8</XPos>
-																								<YPos>0</YPos>
-																								<Flags>37</Flags>
-																							</Point>
-																						</PointList>
-																					</Curve>
-																				</PropertyCurve>
-																				<PropertyCurve PropertyName="Volume">
-																					<Curve Name="" ID="{8FF35FF1-1046-46C5-8556-3AC45C2E977B}">
-																						<PropertyList>
-																							<Property Name="Flags" Type="int32" Value="3"/>
-																						</PropertyList>
-																						<PointList>
-																							<Point>
-																								<XPos>2.66667</XPos>
-																								<YPos>0</YPos>
-																								<Flags>5</Flags>
-																							</Point>
-																							<Point>
-																								<XPos>8</XPos>
-																								<YPos>0</YPos>
-																								<Flags>37</Flags>
-																							</Point>
-																						</PointList>
-																					</Curve>
-																				</PropertyCurve>
-																			</PropertyCurveList>
-																		</MusicClip>
-																	</ObjectList>
-																</ObjectLists>
-															</MusicTrackSequence>
-														</ObjectList>
-													</ObjectLists>
-												</MusicTrack>
 											</ChildrenList>
 											<ObjectLists>
 												<ObjectList Name="Cues">
@@ -2470,7 +2383,7 @@
 												</ObjectList>
 											</ObjectLists>
 										</MusicSegment>
-										<MusicSegment Name="Combat01 - Medium Intensity Intro" ID="{6D5E864F-7196-4A49-A093-40AA7B42243F}" ShortID="103230294">
+										<MusicSegment Name="Combat01 - Medium Intensity Intro" ID="{26987B50-752D-4580-9EB1-A054713B4006}" ShortID="818750448">
 											<PropertyList>
 												<Property Name="EndPosition" Type="Real64" Value="10666.6666666667"/>
 												<Property Name="Tempo" Type="Real64" Value="90"/>
@@ -2484,14 +2397,14 @@
 												</Reference>
 											</ReferenceList>
 											<ChildrenList>
-												<MusicTrack Name="Combat01_MediumIntensity_Ambient" ID="{0723EB7E-986E-4524-9FE7-16CE63D999AC}" ShortID="1046968709">
+												<MusicTrack Name="Combat01_MediumIntensity_Ambient" ID="{D201F6E9-366B-4C29-AB1A-97705147839E}" ShortID="738941263">
 													<ReferenceList>
 														<Reference Name="OutputBus">
 															<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{9FA08318-4B9F-4D79-9D78-3589FF1DC65A}"/>
 														</Reference>
 														<Reference Name="TransitionRoot">
 															<Custom>
-																<MusicTransition Name="Root" ID="{87E1BDB1-FE32-43DC-96E8-98F214DB55F0}">
+																<MusicTransition Name="Root" ID="{5AE6EEA8-06E8-4627-A4BE-2F45FD44AC62}">
 																	<PropertyList>
 																		<Property Name="IsFolder" Type="bool" Value="True"/>
 																	</PropertyList>
@@ -2501,7 +2414,7 @@
 														</Reference>
 													</ReferenceList>
 													<ChildrenList>
-														<AudioFileSource Name="Combat01_MediumIntensity_Ambient" ID="{0CE1E53F-3486-4239-826A-2732611FB564}">
+														<AudioFileSource Name="Combat01_MediumIntensity_Ambient" ID="{5D843320-AE95-4031-AE9B-321790B8836F}">
 															<Language>SFX</Language>
 															<AudioFile>Combat01_MediumIntensity_Ambient.wav</AudioFile>
 															<MediaIDList>
@@ -2511,21 +2424,20 @@
 													</ChildrenList>
 													<ObjectLists>
 														<ObjectList Name="Sequences">
-															<MusicTrackSequence Name="" ID="{0767FFBB-C2EE-46EB-A724-7CE9E0D7D59D}">
+															<MusicTrackSequence Name="" ID="{36E9E8AC-7961-4605-89B5-23FD8F4C97E0}">
 																<ObjectLists>
 																	<ObjectList Name="Clips">
-																		<MusicClip Name="Combat01_MediumIntensity_Ambient" ID="{DDAE3271-C7AD-4D6A-868B-D45FFFCA2DC0}">
+																		<MusicClip Name="Combat01_MediumIntensity_Ambient" ID="{F1B68611-358B-41C4-84D8-633331590F2F}">
 																			<PropertyList>
 																				<Property Name="BeginTrimOffset" Type="Real64" Value="3.91023845247584E-12"/>
 																				<Property Name="EndTrimOffset" Type="Real64" Value="5333.33333333333"/>
-																				<Property Name="FadeInMode" Type="int16" Value="0"/>
-																				<Property Name="FadeOutMode" Type="int16" Value="0"/>
-																				<Property Name="PlayAt" Type="Real64" Value="-1.4210854715202E-12"/>
+																				<Property Name="FadeInDuration" Type="Real64" Value="29.1041391120275"/>
+																				<Property Name="PlayAt" Type="Real64" Value="-3.05866443284231E-12"/>
 																			</PropertyList>
-																			<AudioSourceRef Name="Combat01_MediumIntensity_Ambient" ID="{0CE1E53F-3486-4239-826A-2732611FB564}"/>
+																			<AudioSourceRef Name="Combat01_MediumIntensity_Ambient" ID="{5D843320-AE95-4031-AE9B-321790B8836F}"/>
 																			<PropertyCurveList>
 																				<PropertyCurve PropertyName="Highpass">
-																					<Curve Name="" ID="{8685E3BF-3E23-45F1-B336-9F9E2DAD7637}">
+																					<Curve Name="" ID="{638A42F6-5AFC-4DA5-B74E-9E7041172793}">
 																						<PropertyList>
 																							<Property Name="Flags" Type="int32" Value="1"/>
 																						</PropertyList>
@@ -2544,7 +2456,7 @@
 																					</Curve>
 																				</PropertyCurve>
 																				<PropertyCurve PropertyName="Lowpass">
-																					<Curve Name="" ID="{ED1A575E-C784-44E1-82C9-9828B2812B1C}">
+																					<Curve Name="" ID="{7982BB57-CA95-4766-BE6C-77DDD530CCFF}">
 																						<PropertyList>
 																							<Property Name="Flags" Type="int32" Value="1"/>
 																						</PropertyList>
@@ -2563,7 +2475,7 @@
 																					</Curve>
 																				</PropertyCurve>
 																				<PropertyCurve PropertyName="Volume">
-																					<Curve Name="" ID="{86EBB9D9-AF61-4F3A-84A4-B1DCBD2524FC}">
+																					<Curve Name="" ID="{4322D2FC-FF85-4E53-A18D-23DC776BED35}">
 																						<PropertyList>
 																							<Property Name="Flags" Type="int32" Value="3"/>
 																						</PropertyList>
@@ -2589,14 +2501,14 @@
 														</ObjectList>
 													</ObjectLists>
 												</MusicTrack>
-												<MusicTrack Name="Combat01_MediumIntensity_Bass" ID="{954314B6-1778-4EF3-A43A-BC57C6829299}" ShortID="221429918">
+												<MusicTrack Name="Combat01_MediumIntensity_Bass" ID="{4E52E139-1E5F-4A54-9278-A571CEB170B2}" ShortID="70432646">
 													<ReferenceList>
 														<Reference Name="OutputBus">
 															<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{9FA08318-4B9F-4D79-9D78-3589FF1DC65A}"/>
 														</Reference>
 														<Reference Name="TransitionRoot">
 															<Custom>
-																<MusicTransition Name="Root" ID="{EEFC9159-33F3-4C54-A935-1A79DD450617}">
+																<MusicTransition Name="Root" ID="{89A9DAD9-5456-4458-864C-EFC077061C24}">
 																	<PropertyList>
 																		<Property Name="IsFolder" Type="bool" Value="True"/>
 																	</PropertyList>
@@ -2606,7 +2518,7 @@
 														</Reference>
 													</ReferenceList>
 													<ChildrenList>
-														<AudioFileSource Name="Combat01_MediumIntensity_Bass" ID="{1AE85615-8388-49E3-85B0-E11E02E1688C}">
+														<AudioFileSource Name="Combat01_MediumIntensity_Bass" ID="{FDC9AA64-CD5D-4467-942D-B0ADE8D7161C}">
 															<Language>SFX</Language>
 															<AudioFile>Combat01_MediumIntensity_Bass.wav</AudioFile>
 															<MediaIDList>
@@ -2616,21 +2528,21 @@
 													</ChildrenList>
 													<ObjectLists>
 														<ObjectList Name="Sequences">
-															<MusicTrackSequence Name="" ID="{7EDB95AA-E25C-4CF8-A8F9-F11AB73966AB}">
+															<MusicTrackSequence Name="" ID="{1E044B53-4867-4808-8D4C-CEA0FED6FD11}">
 																<ObjectLists>
 																	<ObjectList Name="Clips">
-																		<MusicClip Name="Combat01_MediumIntensity_Bass" ID="{50A35C6F-15B8-45D6-98C2-692D99AA0592}">
+																		<MusicClip Name="Combat01_MediumIntensity_Bass" ID="{576E1913-45F0-4049-BB82-EE4623DAC45C}">
 																			<PropertyList>
 																				<Property Name="BeginTrimOffset" Type="Real64" Value="3.24007487506606E-12"/>
 																				<Property Name="EndTrimOffset" Type="Real64" Value="5333.33333333334"/>
-																				<Property Name="FadeInMode" Type="int16" Value="0"/>
-																				<Property Name="FadeOutMode" Type="int16" Value="0"/>
+																				<Property Name="FadeInDuration" Type="Real64" Value="58.208278224055"/>
+																				<Property Name="FadeOutDuration" Type="Real64" Value="58.208278224055"/>
 																				<Property Name="PlayAt" Type="Real64" Value="-3.24007487506606E-12"/>
 																			</PropertyList>
-																			<AudioSourceRef Name="Combat01_MediumIntensity_Bass" ID="{1AE85615-8388-49E3-85B0-E11E02E1688C}"/>
+																			<AudioSourceRef Name="Combat01_MediumIntensity_Bass" ID="{FDC9AA64-CD5D-4467-942D-B0ADE8D7161C}"/>
 																			<PropertyCurveList>
 																				<PropertyCurve PropertyName="Highpass">
-																					<Curve Name="" ID="{40B83704-A6FB-4C26-9815-0F0877C6B466}">
+																					<Curve Name="" ID="{4469093A-2646-4F88-8E2C-B09D85A8F852}">
 																						<PropertyList>
 																							<Property Name="Flags" Type="int32" Value="1"/>
 																						</PropertyList>
@@ -2649,7 +2561,7 @@
 																					</Curve>
 																				</PropertyCurve>
 																				<PropertyCurve PropertyName="Lowpass">
-																					<Curve Name="" ID="{116B8B8F-41E6-4CC5-80D3-9D5CF0174204}">
+																					<Curve Name="" ID="{C64E0EE0-21A7-4750-B83E-363D53CA8811}">
 																						<PropertyList>
 																							<Property Name="Flags" Type="int32" Value="1"/>
 																						</PropertyList>
@@ -2668,7 +2580,7 @@
 																					</Curve>
 																				</PropertyCurve>
 																				<PropertyCurve PropertyName="Volume">
-																					<Curve Name="" ID="{F26CF4E6-25D0-4E2A-808D-BC3C5E6CF2EB}">
+																					<Curve Name="" ID="{488CD306-A778-45FE-8F23-4529C8098923}">
 																						<PropertyList>
 																							<Property Name="Flags" Type="int32" Value="3"/>
 																						</PropertyList>
@@ -2680,223 +2592,6 @@
 																							</Point>
 																							<Point>
 																								<XPos>5.33333</XPos>
-																								<YPos>0</YPos>
-																								<Flags>37</Flags>
-																							</Point>
-																						</PointList>
-																					</Curve>
-																				</PropertyCurve>
-																			</PropertyCurveList>
-																		</MusicClip>
-																	</ObjectList>
-																</ObjectLists>
-															</MusicTrackSequence>
-														</ObjectList>
-													</ObjectLists>
-												</MusicTrack>
-												<MusicTrack Name="Combat01_MediumIntensity_Drums" ID="{C8BD997F-2CB5-415D-B61A-F9192C17F10E}" ShortID="120172339">
-													<ReferenceList>
-														<Reference Name="OutputBus">
-															<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{9FA08318-4B9F-4D79-9D78-3589FF1DC65A}"/>
-														</Reference>
-														<Reference Name="TransitionRoot">
-															<Custom>
-																<MusicTransition Name="Root" ID="{4A92A071-D6DC-4BC5-94FF-D113808AE2F7}">
-																	<PropertyList>
-																		<Property Name="IsFolder" Type="bool" Value="True"/>
-																	</PropertyList>
-																	<TransitionInfo/>
-																</MusicTransition>
-															</Custom>
-														</Reference>
-													</ReferenceList>
-													<ChildrenList>
-														<AudioFileSource Name="Combat01_MediumIntensity_Drums" ID="{F5283F19-1807-4EF0-9F6A-CA08CDA6F811}">
-															<Language>SFX</Language>
-															<AudioFile>Combat01_MediumIntensity_Drums.wav</AudioFile>
-															<MediaIDList>
-																<MediaID ID="774188998"/>
-															</MediaIDList>
-														</AudioFileSource>
-													</ChildrenList>
-													<ObjectLists>
-														<ObjectList Name="Sequences">
-															<MusicTrackSequence Name="" ID="{2587E240-CBDF-4A1B-84A5-A06CDD849D1C}">
-																<ObjectLists>
-																	<ObjectList Name="Clips">
-																		<MusicClip Name="Combat01_MediumIntensity_Drums" ID="{3B383F0C-BDC4-404F-85BA-54E91E74ACF0}">
-																			<PropertyList>
-																				<Property Name="BeginTrimOffset" Type="Real64" Value="4.65014832196076E-12"/>
-																				<Property Name="EndTrimOffset" Type="Real64" Value="5333.33333333334"/>
-																				<Property Name="FadeInMode" Type="int16" Value="0"/>
-																				<Property Name="FadeOutMode" Type="int16" Value="0"/>
-																				<Property Name="PlayAt" Type="Real64" Value="-3.24007487506606E-12"/>
-																			</PropertyList>
-																			<AudioSourceRef Name="Combat01_MediumIntensity_Drums" ID="{F5283F19-1807-4EF0-9F6A-CA08CDA6F811}"/>
-																			<PropertyCurveList>
-																				<PropertyCurve PropertyName="Highpass">
-																					<Curve Name="" ID="{E2EFE5AC-87CF-4BF2-A6D0-0E51FFF74905}">
-																						<PropertyList>
-																							<Property Name="Flags" Type="int32" Value="1"/>
-																						</PropertyList>
-																						<PointList>
-																							<Point>
-																								<XPos>0</XPos>
-																								<YPos>0</YPos>
-																								<Flags>5</Flags>
-																							</Point>
-																							<Point>
-																								<XPos>5.33333</XPos>
-																								<YPos>0</YPos>
-																								<Flags>37</Flags>
-																							</Point>
-																						</PointList>
-																					</Curve>
-																				</PropertyCurve>
-																				<PropertyCurve PropertyName="Lowpass">
-																					<Curve Name="" ID="{D94B99D2-3039-44B3-AA42-53DA136ED40F}">
-																						<PropertyList>
-																							<Property Name="Flags" Type="int32" Value="1"/>
-																						</PropertyList>
-																						<PointList>
-																							<Point>
-																								<XPos>0</XPos>
-																								<YPos>0</YPos>
-																								<Flags>5</Flags>
-																							</Point>
-																							<Point>
-																								<XPos>5.33333</XPos>
-																								<YPos>0</YPos>
-																								<Flags>37</Flags>
-																							</Point>
-																						</PointList>
-																					</Curve>
-																				</PropertyCurve>
-																				<PropertyCurve PropertyName="Volume">
-																					<Curve Name="" ID="{720B2DB3-F199-4622-9EFB-0581E38B1A9A}">
-																						<PropertyList>
-																							<Property Name="Flags" Type="int32" Value="3"/>
-																						</PropertyList>
-																						<PointList>
-																							<Point>
-																								<XPos>0</XPos>
-																								<YPos>0</YPos>
-																								<Flags>5</Flags>
-																							</Point>
-																							<Point>
-																								<XPos>5.33333</XPos>
-																								<YPos>0</YPos>
-																								<Flags>37</Flags>
-																							</Point>
-																						</PointList>
-																					</Curve>
-																				</PropertyCurve>
-																			</PropertyCurveList>
-																		</MusicClip>
-																	</ObjectList>
-																</ObjectLists>
-															</MusicTrackSequence>
-														</ObjectList>
-													</ObjectLists>
-												</MusicTrack>
-												<MusicTrack Name="Combat01_HighIntensity_Drums" ID="{74EBFDBC-D8EE-431E-8BCF-CD7417EE0F6C}" ShortID="819955271">
-													<PropertyList>
-														<Property Name="Volume" Type="Real64">
-															<ValueList>
-																<Value>-2</Value>
-															</ValueList>
-														</Property>
-													</PropertyList>
-													<ReferenceList>
-														<Reference Name="OutputBus">
-															<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{9FA08318-4B9F-4D79-9D78-3589FF1DC65A}"/>
-														</Reference>
-														<Reference Name="TransitionRoot">
-															<Custom>
-																<MusicTransition Name="Root" ID="{73B1EE16-5323-4481-892E-BDC7559C993B}">
-																	<PropertyList>
-																		<Property Name="IsFolder" Type="bool" Value="True"/>
-																	</PropertyList>
-																	<TransitionInfo/>
-																</MusicTransition>
-															</Custom>
-														</Reference>
-													</ReferenceList>
-													<ChildrenList>
-														<AudioFileSource Name="Combat01_HighIntensity_Drums" ID="{0CA6EABB-04F9-4380-B6B4-EE487A3597AE}">
-															<Language>SFX</Language>
-															<AudioFile>Combat01_HighIntensity_Drums.wav</AudioFile>
-															<MediaIDList>
-																<MediaID ID="1045804001"/>
-															</MediaIDList>
-														</AudioFileSource>
-													</ChildrenList>
-													<ObjectLists>
-														<ObjectList Name="Sequences">
-															<MusicTrackSequence Name="" ID="{441B4596-15BE-4B03-95EE-B3AF77EA0719}">
-																<ObjectLists>
-																	<ObjectList Name="Clips">
-																		<MusicClip Name="Combat01_HighIntensity_Drums" ID="{9935EA3D-6DD5-4FFA-9FFD-887FBDB94085}">
-																			<PropertyList>
-																				<Property Name="BeginTrimOffset" Type="Real64" Value="2666.66666666666"/>
-																				<Property Name="EndTrimOffset" Type="Real64" Value="7999.99999999999"/>
-																				<Property Name="FadeInMode" Type="int16" Value="0"/>
-																				<Property Name="FadeOutMode" Type="int16" Value="0"/>
-																				<Property Name="PlayAt" Type="Real64" Value="-2666.66666666666"/>
-																			</PropertyList>
-																			<AudioSourceRef Name="Combat01_HighIntensity_Drums" ID="{0CA6EABB-04F9-4380-B6B4-EE487A3597AE}"/>
-																			<PropertyCurveList>
-																				<PropertyCurve PropertyName="Highpass">
-																					<Curve Name="" ID="{F62952DA-88D0-4F14-BEFE-F4676BFDAB43}">
-																						<PropertyList>
-																							<Property Name="Flags" Type="int32" Value="1"/>
-																						</PropertyList>
-																						<PointList>
-																							<Point>
-																								<XPos>2.66667</XPos>
-																								<YPos>0</YPos>
-																								<Flags>5</Flags>
-																							</Point>
-																							<Point>
-																								<XPos>8</XPos>
-																								<YPos>0</YPos>
-																								<Flags>37</Flags>
-																							</Point>
-																						</PointList>
-																					</Curve>
-																				</PropertyCurve>
-																				<PropertyCurve PropertyName="Lowpass">
-																					<Curve Name="" ID="{BD530DCC-FE05-481D-8644-754262F9B594}">
-																						<PropertyList>
-																							<Property Name="Flags" Type="int32" Value="1"/>
-																						</PropertyList>
-																						<PointList>
-																							<Point>
-																								<XPos>2.66667</XPos>
-																								<YPos>0</YPos>
-																								<Flags>5</Flags>
-																							</Point>
-																							<Point>
-																								<XPos>8</XPos>
-																								<YPos>0</YPos>
-																								<Flags>37</Flags>
-																							</Point>
-																						</PointList>
-																					</Curve>
-																				</PropertyCurve>
-																				<PropertyCurve PropertyName="Volume">
-																					<Curve Name="" ID="{DB127D72-5533-462F-A5B8-B6553257F8A8}">
-																						<PropertyList>
-																							<Property Name="Flags" Type="int32" Value="3"/>
-																						</PropertyList>
-																						<PointList>
-																							<Point>
-																								<XPos>2.66667</XPos>
-																								<YPos>0</YPos>
-																								<Flags>5</Flags>
-																							</Point>
-																							<Point>
-																								<XPos>8</XPos>
 																								<YPos>0</YPos>
 																								<Flags>37</Flags>
 																							</Point>
@@ -2914,12 +2609,12 @@
 											</ChildrenList>
 											<ObjectLists>
 												<ObjectList Name="Cues">
-													<MusicCue Name="Entry Cue" ID="{A3A18759-D550-41DF-8B23-ECB3BE1DC2A2}">
+													<MusicCue Name="Entry Cue" ID="{079AA70D-C81F-4D7D-8998-648CEFB09D58}">
 														<PropertyList>
 															<Property Name="TimeMs" Type="Real64" Value="8.5265128291212E-13"/>
 														</PropertyList>
 													</MusicCue>
-													<MusicCue Name="Exit Cue" ID="{0FEDDE00-DA18-4833-B672-CBFBAE458995}">
+													<MusicCue Name="Exit Cue" ID="{F1B7FDC0-9FC1-4D46-81D2-6319D5D9457A}">
 														<PropertyList>
 															<Property Name="CueType" Type="int16" Value="1"/>
 															<Property Name="TimeMs" Type="Real64" Value="5333.33333333334"/>
@@ -2927,13 +2622,20 @@
 													</MusicCue>
 												</ObjectList>
 												<ObjectList Name="Stingers">
-													<MusicStinger Name="" ID="{EA52C2DB-FEBE-42C8-8B7E-B4B06C434376}"/>
+													<MusicStinger Name="" ID="{89923444-F34C-4D54-AC2E-BBBF8658A52E}"/>
 												</ObjectList>
 											</ObjectLists>
 										</MusicSegment>
 									</ChildrenList>
 								</MusicPlaylistContainer>
 								<MusicPlaylistContainer Name="Combat01 - No Intensity" ID="{D1FD6373-83D1-4757-8221-9CB4F15EDCAD}" ShortID="933633946">
+									<PropertyList>
+										<Property Name="Lowpass" Type="int16">
+											<ValueList>
+												<Value>25</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
 									<ReferenceList>
 										<Reference Name="Conversion">
 											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{7FD67484-84D6-413D-B99F-D35304828D7F}"/>
@@ -3035,8 +2737,7 @@
 																			<PropertyList>
 																				<Property Name="BeginTrimOffset" Type="Real64" Value="5333.33333333334"/>
 																				<Property Name="EndTrimOffset" Type="Real64" Value="10666.6666666667"/>
-																				<Property Name="FadeInMode" Type="int16" Value="0"/>
-																				<Property Name="FadeOutMode" Type="int16" Value="0"/>
+																				<Property Name="FadeOutDuration" Type="Real64" Value="17.0568142587776"/>
 																				<Property Name="PlayAt" Type="Real64" Value="-5333.33333333334"/>
 																			</PropertyList>
 																			<AudioSourceRef Name="Combat01_LowIntensity_Ambient" ID="{4F7177FC-7E13-4478-B638-175EF4A3247B}"/>
@@ -3140,7 +2841,6 @@
 																			<PropertyList>
 																				<Property Name="BeginTrimOffset" Type="Real64" Value="5333.33333333333"/>
 																				<Property Name="EndTrimOffset" Type="Real64" Value="10666.6666666667"/>
-																				<Property Name="FadeInMode" Type="int16" Value="0"/>
 																				<Property Name="FadeOutMode" Type="int16" Value="0"/>
 																				<Property Name="PlayAt" Type="Real64" Value="-5333.33333333333"/>
 																			</PropertyList>
@@ -3272,8 +2972,7 @@
 																			<PropertyList>
 																				<Property Name="BeginTrimOffset" Type="Real64" Value="2.72848410531878E-12"/>
 																				<Property Name="EndTrimOffset" Type="Real64" Value="5333.33333333333"/>
-																				<Property Name="FadeInMode" Type="int16" Value="0"/>
-																				<Property Name="FadeOutMode" Type="int16" Value="0"/>
+																				<Property Name="FadeOutDuration" Type="Real64" Value="230.684877257671"/>
 																				<Property Name="PlayAt" Type="Real64" Value="-2.72848410531878E-12"/>
 																			</PropertyList>
 																			<AudioSourceRef Name="Combat01_LowIntensity_Ambient" ID="{1F6A723C-068D-40FC-8E85-677D554A0F89}"/>
@@ -3318,111 +3017,6 @@
 																				</PropertyCurve>
 																				<PropertyCurve PropertyName="Volume">
 																					<Curve Name="" ID="{FF261E78-F84D-487F-97FC-D252DFB8237E}">
-																						<PropertyList>
-																							<Property Name="Flags" Type="int32" Value="3"/>
-																						</PropertyList>
-																						<PointList>
-																							<Point>
-																								<XPos>0</XPos>
-																								<YPos>0</YPos>
-																								<Flags>5</Flags>
-																							</Point>
-																							<Point>
-																								<XPos>5.33333</XPos>
-																								<YPos>0</YPos>
-																								<Flags>37</Flags>
-																							</Point>
-																						</PointList>
-																					</Curve>
-																				</PropertyCurve>
-																			</PropertyCurveList>
-																		</MusicClip>
-																	</ObjectList>
-																</ObjectLists>
-															</MusicTrackSequence>
-														</ObjectList>
-													</ObjectLists>
-												</MusicTrack>
-												<MusicTrack Name="Combat01_LowIntensity_Drums" ID="{F31DFFFF-677B-4727-B753-838F33AB677E}" ShortID="269269347">
-													<ReferenceList>
-														<Reference Name="OutputBus">
-															<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{9FA08318-4B9F-4D79-9D78-3589FF1DC65A}"/>
-														</Reference>
-														<Reference Name="TransitionRoot">
-															<Custom>
-																<MusicTransition Name="Root" ID="{C59BB32A-FF56-4533-80E0-B3AA15E15B6A}">
-																	<PropertyList>
-																		<Property Name="IsFolder" Type="bool" Value="True"/>
-																	</PropertyList>
-																	<TransitionInfo/>
-																</MusicTransition>
-															</Custom>
-														</Reference>
-													</ReferenceList>
-													<ChildrenList>
-														<AudioFileSource Name="Combat01_LowIntensity_Drums" ID="{15C76103-53E3-4C16-94B3-7A33BBC301E0}">
-															<Language>SFX</Language>
-															<AudioFile>Combat01_LowIntensity_Drums.wav</AudioFile>
-															<MediaIDList>
-																<MediaID ID="507997418"/>
-															</MediaIDList>
-														</AudioFileSource>
-													</ChildrenList>
-													<ObjectLists>
-														<ObjectList Name="Sequences">
-															<MusicTrackSequence Name="" ID="{92D31192-81E2-4676-A04A-3DE82B22EBB7}">
-																<ObjectLists>
-																	<ObjectList Name="Clips">
-																		<MusicClip Name="Combat01_LowIntensity_Drums" ID="{B3C8D8CB-DC86-47A4-B94D-B3089F1AA245}">
-																			<PropertyList>
-																				<Property Name="BeginTrimOffset" Type="Real64" Value="1.02318153949454E-12"/>
-																				<Property Name="EndTrimOffset" Type="Real64" Value="5333.33333333333"/>
-																				<Property Name="FadeInMode" Type="int16" Value="0"/>
-																				<Property Name="FadeOutMode" Type="int16" Value="0"/>
-																				<Property Name="PlayAt" Type="Real64" Value="-9.09494701772928E-13"/>
-																			</PropertyList>
-																			<AudioSourceRef Name="Combat01_LowIntensity_Drums" ID="{15C76103-53E3-4C16-94B3-7A33BBC301E0}"/>
-																			<PropertyCurveList>
-																				<PropertyCurve PropertyName="Highpass">
-																					<Curve Name="" ID="{BED2D481-26E3-4B2C-BFF5-9A21FEB4CE05}">
-																						<PropertyList>
-																							<Property Name="Flags" Type="int32" Value="1"/>
-																						</PropertyList>
-																						<PointList>
-																							<Point>
-																								<XPos>0</XPos>
-																								<YPos>0</YPos>
-																								<Flags>5</Flags>
-																							</Point>
-																							<Point>
-																								<XPos>5.33333</XPos>
-																								<YPos>0</YPos>
-																								<Flags>37</Flags>
-																							</Point>
-																						</PointList>
-																					</Curve>
-																				</PropertyCurve>
-																				<PropertyCurve PropertyName="Lowpass">
-																					<Curve Name="" ID="{9C4ED5F6-CF9C-4BA7-8E58-07C7B8683999}">
-																						<PropertyList>
-																							<Property Name="Flags" Type="int32" Value="1"/>
-																						</PropertyList>
-																						<PointList>
-																							<Point>
-																								<XPos>0</XPos>
-																								<YPos>0</YPos>
-																								<Flags>5</Flags>
-																							</Point>
-																							<Point>
-																								<XPos>5.33333</XPos>
-																								<YPos>0</YPos>
-																								<Flags>37</Flags>
-																							</Point>
-																						</PointList>
-																					</Curve>
-																				</PropertyCurve>
-																				<PropertyCurve PropertyName="Volume">
-																					<Curve Name="" ID="{274EEA22-116B-4D79-A7B1-6521A7685387}">
 																						<PropertyList>
 																							<Property Name="Flags" Type="int32" Value="3"/>
 																						</PropertyList>
@@ -3552,165 +3146,6 @@
 						</MusicSwitchContainer>
 						<Folder Name="Transitions" ID="{D7A9A22E-31BE-4793-940D-7D15C9A1CDE6}" ShortID="207214453">
 							<ChildrenList>
-								<MusicSegment Name="Combat01 Low To Medium" ID="{7A0D54F6-D7F9-4671-909F-7F1AF9331FCB}" ShortID="446880280">
-									<PropertyList>
-										<Property Name="EndPosition" Type="Real64" Value="2666.66666666667"/>
-										<Property Name="Tempo" Type="Real64" Value="90"/>
-									</PropertyList>
-									<ReferenceList>
-										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{7FD67484-84D6-413D-B99F-D35304828D7F}"/>
-										</Reference>
-										<Reference Name="OutputBus">
-											<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{9FA08318-4B9F-4D79-9D78-3589FF1DC65A}"/>
-										</Reference>
-									</ReferenceList>
-									<ChildrenList>
-										<MusicTrack Name="Combat01_Transition_LowToMedium_Ambient" ID="{B6E21918-AC3A-4271-BADF-048541BCB3A8}" ShortID="473829952">
-											<ReferenceList>
-												<Reference Name="OutputBus">
-													<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{9FA08318-4B9F-4D79-9D78-3589FF1DC65A}"/>
-												</Reference>
-												<Reference Name="TransitionRoot">
-													<Custom>
-														<MusicTransition Name="Root" ID="{CF724EDC-8CE2-434B-844E-70AA6B1D66AF}">
-															<PropertyList>
-																<Property Name="IsFolder" Type="bool" Value="True"/>
-															</PropertyList>
-															<TransitionInfo/>
-														</MusicTransition>
-													</Custom>
-												</Reference>
-											</ReferenceList>
-											<ChildrenList>
-												<AudioFileSource Name="Combat01_Transition_LowToMedium_Ambient" ID="{D1B418A0-257B-4878-820E-3E2AF00EF71C}">
-													<Language>SFX</Language>
-													<AudioFile>Combat01_Transition_LowToMedium_Ambient.wav</AudioFile>
-													<MediaIDList>
-														<MediaID ID="197533983"/>
-													</MediaIDList>
-												</AudioFileSource>
-											</ChildrenList>
-											<ObjectLists>
-												<ObjectList Name="Sequences">
-													<MusicTrackSequence Name="" ID="{CFA4CC2D-DA47-4E90-8C33-36BCE4CE0327}">
-														<ObjectLists>
-															<ObjectList Name="Clips">
-																<MusicClip Name="Combat01_Transition_LowToMedium_Ambient" ID="{EA4BB8FE-D5F3-4385-84C3-667FFA410628}">
-																	<PropertyList>
-																		<Property Name="EndTrimOffset" Type="Real64" Value="2666.66666666667"/>
-																		<Property Name="FadeInMode" Type="int16" Value="0"/>
-																		<Property Name="FadeOutMode" Type="int16" Value="0"/>
-																	</PropertyList>
-																	<AudioSourceRef Name="Combat01_Transition_LowToMedium_Ambient" ID="{D1B418A0-257B-4878-820E-3E2AF00EF71C}"/>
-																</MusicClip>
-															</ObjectList>
-														</ObjectLists>
-													</MusicTrackSequence>
-												</ObjectList>
-											</ObjectLists>
-										</MusicTrack>
-										<MusicTrack Name="Combat01_Transition_LowToMedium_Bass" ID="{60AD9DCD-917C-449B-A3B4-175C9ADF8E18}" ShortID="694480524">
-											<ReferenceList>
-												<Reference Name="OutputBus">
-													<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{9FA08318-4B9F-4D79-9D78-3589FF1DC65A}"/>
-												</Reference>
-												<Reference Name="TransitionRoot">
-													<Custom>
-														<MusicTransition Name="Root" ID="{6CE85BEF-9C70-4C59-A024-A640C5DEF775}">
-															<PropertyList>
-																<Property Name="IsFolder" Type="bool" Value="True"/>
-															</PropertyList>
-															<TransitionInfo/>
-														</MusicTransition>
-													</Custom>
-												</Reference>
-											</ReferenceList>
-											<ChildrenList>
-												<AudioFileSource Name="Combat01_Transition_LowToMedium_Bass" ID="{9815D1D9-BC61-469E-9A92-202A30BCBDE4}">
-													<Language>SFX</Language>
-													<AudioFile>Combat01_Transition_LowToMedium_Bass.wav</AudioFile>
-													<MediaIDList>
-														<MediaID ID="107650488"/>
-													</MediaIDList>
-												</AudioFileSource>
-											</ChildrenList>
-											<ObjectLists>
-												<ObjectList Name="Sequences">
-													<MusicTrackSequence Name="" ID="{8701E8CF-91F2-4583-A0D6-E55D50C7D32B}">
-														<ObjectLists>
-															<ObjectList Name="Clips">
-																<MusicClip Name="Combat01_Transition_LowToMedium_Bass" ID="{0941D421-EC40-4903-974B-0D05E4E3C58B}">
-																	<PropertyList>
-																		<Property Name="EndTrimOffset" Type="Real64" Value="2666.66666666667"/>
-																		<Property Name="FadeInMode" Type="int16" Value="0"/>
-																		<Property Name="FadeOutMode" Type="int16" Value="0"/>
-																	</PropertyList>
-																	<AudioSourceRef Name="Combat01_Transition_LowToMedium_Bass" ID="{9815D1D9-BC61-469E-9A92-202A30BCBDE4}"/>
-																</MusicClip>
-															</ObjectList>
-														</ObjectLists>
-													</MusicTrackSequence>
-												</ObjectList>
-											</ObjectLists>
-										</MusicTrack>
-										<MusicTrack Name="Combat01_Transition_LowToMedium_Drums" ID="{E76B022F-400E-4D2A-A678-6A1BDD575262}" ShortID="943213093">
-											<ReferenceList>
-												<Reference Name="OutputBus">
-													<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{9FA08318-4B9F-4D79-9D78-3589FF1DC65A}"/>
-												</Reference>
-												<Reference Name="TransitionRoot">
-													<Custom>
-														<MusicTransition Name="Root" ID="{2AC7F7A2-D496-48E3-83D7-BB72EB588A9D}">
-															<PropertyList>
-																<Property Name="IsFolder" Type="bool" Value="True"/>
-															</PropertyList>
-															<TransitionInfo/>
-														</MusicTransition>
-													</Custom>
-												</Reference>
-											</ReferenceList>
-											<ChildrenList>
-												<AudioFileSource Name="Combat01_Transition_LowToMedium_Drums" ID="{FEE1D1D1-960E-4648-A498-D46FC39B39D1}">
-													<Language>SFX</Language>
-													<AudioFile>Combat01_Transition_LowToMedium_Drums.wav</AudioFile>
-													<MediaIDList>
-														<MediaID ID="915624226"/>
-													</MediaIDList>
-												</AudioFileSource>
-											</ChildrenList>
-											<ObjectLists>
-												<ObjectList Name="Sequences">
-													<MusicTrackSequence Name="" ID="{602213A6-0BEC-452D-8ACC-5635BE025F48}">
-														<ObjectLists>
-															<ObjectList Name="Clips">
-																<MusicClip Name="Combat01_Transition_LowToMedium_Drums" ID="{04015EAD-89D9-426E-9C68-E7EB6060FFB2}">
-																	<PropertyList>
-																		<Property Name="EndTrimOffset" Type="Real64" Value="2666.66666666667"/>
-																		<Property Name="FadeInMode" Type="int16" Value="0"/>
-																		<Property Name="FadeOutMode" Type="int16" Value="0"/>
-																	</PropertyList>
-																	<AudioSourceRef Name="Combat01_Transition_LowToMedium_Drums" ID="{FEE1D1D1-960E-4648-A498-D46FC39B39D1}"/>
-																</MusicClip>
-															</ObjectList>
-														</ObjectLists>
-													</MusicTrackSequence>
-												</ObjectList>
-											</ObjectLists>
-										</MusicTrack>
-									</ChildrenList>
-									<ObjectLists>
-										<ObjectList Name="Cues">
-											<MusicCue Name="Entry Cue" ID="{EAD936B5-0443-464A-B236-02B4F8C1BAC9}"/>
-											<MusicCue Name="Exit Cue" ID="{B1118F76-6E61-4A71-92B7-E18E058B5AD0}">
-												<PropertyList>
-													<Property Name="CueType" Type="int16" Value="1"/>
-													<Property Name="TimeMs" Type="Real64" Value="2666.66666666667"/>
-												</PropertyList>
-											</MusicCue>
-										</ObjectList>
-									</ObjectLists>
-								</MusicSegment>
 								<MusicSegment Name="Combat01 Medium To High" ID="{FD41A278-F086-40A7-A2E8-7535C7B6803E}" ShortID="772091338">
 									<PropertyList>
 										<Property Name="EndPosition" Type="Real64" Value="2666.66666666667"/>
@@ -4167,146 +3602,6 @@
 												<PropertyList>
 													<Property Name="CueType" Type="int16" Value="1"/>
 													<Property Name="TimeMs" Type="Real64" Value="2666.66666666667"/>
-												</PropertyList>
-											</MusicCue>
-										</ObjectList>
-									</ObjectLists>
-								</MusicSegment>
-								<MusicSegment Name="Combat01 None To Low" ID="{1B869C2A-453F-4BB1-A7BC-050441B94F3E}" ShortID="591028709">
-									<PropertyList>
-										<Property Name="EndPosition" Type="Real64" Value="2666.66666666667"/>
-										<Property Name="Tempo" Type="Real64" Value="90"/>
-									</PropertyList>
-									<ReferenceList>
-										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{7FD67484-84D6-413D-B99F-D35304828D7F}"/>
-										</Reference>
-										<Reference Name="OutputBus">
-											<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{9FA08318-4B9F-4D79-9D78-3589FF1DC65A}"/>
-										</Reference>
-									</ReferenceList>
-									<ChildrenList>
-										<MusicTrack Name="Combat01_Transition_LowToMedium_Ambient" ID="{1C7380AA-CBB2-45F3-916F-3D6807AD2C3A}" ShortID="1064618823">
-											<ReferenceList>
-												<Reference Name="OutputBus">
-													<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{9FA08318-4B9F-4D79-9D78-3589FF1DC65A}"/>
-												</Reference>
-												<Reference Name="TransitionRoot">
-													<Custom>
-														<MusicTransition Name="Root" ID="{F09447E6-D970-49B8-8537-4683B97D5DF6}">
-															<PropertyList>
-																<Property Name="IsFolder" Type="bool" Value="True"/>
-															</PropertyList>
-															<TransitionInfo/>
-														</MusicTransition>
-													</Custom>
-												</Reference>
-											</ReferenceList>
-											<ChildrenList>
-												<AudioFileSource Name="Combat01_Transition_LowToMedium_Ambient" ID="{B82FE66F-41AE-4034-95D0-B0399FF15922}">
-													<Language>SFX</Language>
-													<AudioFile>Combat01_Transition_LowToMedium_Ambient.wav</AudioFile>
-													<MediaIDList>
-														<MediaID ID="197533983"/>
-													</MediaIDList>
-												</AudioFileSource>
-											</ChildrenList>
-											<ObjectLists>
-												<ObjectList Name="Sequences">
-													<MusicTrackSequence Name="" ID="{00717C00-579D-4B60-B87D-5E9E61517399}">
-														<ObjectLists>
-															<ObjectList Name="Clips">
-																<MusicClip Name="Combat01_Transition_LowToMedium_Ambient" ID="{901BE5BE-879E-42DF-81A4-6C82C1F414F4}">
-																	<PropertyList>
-																		<Property Name="EndTrimOffset" Type="Real64" Value="2666.66666666667"/>
-																		<Property Name="FadeInMode" Type="int16" Value="0"/>
-																		<Property Name="FadeOutMode" Type="int16" Value="0"/>
-																	</PropertyList>
-																	<AudioSourceRef Name="Combat01_Transition_LowToMedium_Ambient" ID="{B82FE66F-41AE-4034-95D0-B0399FF15922}"/>
-																</MusicClip>
-															</ObjectList>
-														</ObjectLists>
-													</MusicTrackSequence>
-												</ObjectList>
-											</ObjectLists>
-										</MusicTrack>
-										<MusicTrack Name="Combat01_Transition_LowToMedium_Drums" ID="{6E02989B-4480-4D7D-B4C1-9F84703268F5}" ShortID="964084252">
-											<ReferenceList>
-												<Reference Name="OutputBus">
-													<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{9FA08318-4B9F-4D79-9D78-3589FF1DC65A}"/>
-												</Reference>
-												<Reference Name="TransitionRoot">
-													<Custom>
-														<MusicTransition Name="Root" ID="{B972D177-0CF2-48A2-AF34-4299B09CE83F}">
-															<PropertyList>
-																<Property Name="IsFolder" Type="bool" Value="True"/>
-															</PropertyList>
-															<TransitionInfo/>
-														</MusicTransition>
-													</Custom>
-												</Reference>
-											</ReferenceList>
-											<ChildrenList>
-												<AudioFileSource Name="Combat01_Transition_LowToMedium_Drums" ID="{8A4D44AA-3A24-4E20-A958-6AF78CCA3946}">
-													<Language>SFX</Language>
-													<AudioFile>Combat01_Transition_LowToMedium_Drums.wav</AudioFile>
-													<MediaIDList>
-														<MediaID ID="915624226"/>
-													</MediaIDList>
-												</AudioFileSource>
-											</ChildrenList>
-											<ObjectLists>
-												<ObjectList Name="Sequences">
-													<MusicTrackSequence Name="" ID="{C39EF3E5-FC3C-4EDF-80A1-79FE2DF6BECF}">
-														<ObjectLists>
-															<ObjectList Name="Clips">
-																<MusicClip Name="Combat01_Transition_LowToMedium_Drums" ID="{ABC3BD36-6F99-46C8-9276-5CE12351959B}">
-																	<PropertyList>
-																		<Property Name="EndTrimOffset" Type="Real64" Value="2666.66666666667"/>
-																		<Property Name="FadeInMode" Type="int16" Value="0"/>
-																		<Property Name="FadeOutMode" Type="int16" Value="0"/>
-																	</PropertyList>
-																	<AudioSourceRef Name="Combat01_Transition_LowToMedium_Drums" ID="{8A4D44AA-3A24-4E20-A958-6AF78CCA3946}"/>
-																</MusicClip>
-															</ObjectList>
-														</ObjectLists>
-													</MusicTrackSequence>
-												</ObjectList>
-											</ObjectLists>
-										</MusicTrack>
-									</ChildrenList>
-									<ObjectLists>
-										<ObjectList Name="Cues">
-											<MusicCue Name="Entry Cue" ID="{20820A82-7BFB-47CA-AFF4-EDE9F43CCEF2}"/>
-											<MusicCue Name="Exit Cue" ID="{FFE8659B-81F1-4CE7-8255-CF74A74EB83A}">
-												<PropertyList>
-													<Property Name="CueType" Type="int16" Value="1"/>
-													<Property Name="TimeMs" Type="Real64" Value="2666.66666666667"/>
-												</PropertyList>
-											</MusicCue>
-										</ObjectList>
-									</ObjectLists>
-								</MusicSegment>
-								<MusicSegment Name="Combat01 Misc Guitar + Drums" ID="{72BDAB19-6B02-4B2A-8E60-37C2119888F9}" ShortID="154817776">
-									<PropertyList>
-										<Property Name="EndPosition" Type="Real64" Value="18666.6666666667"/>
-										<Property Name="Tempo" Type="Real64" Value="90"/>
-									</PropertyList>
-									<ReferenceList>
-										<Reference Name="Conversion">
-											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{7FD67484-84D6-413D-B99F-D35304828D7F}"/>
-										</Reference>
-										<Reference Name="OutputBus">
-											<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{9FA08318-4B9F-4D79-9D78-3589FF1DC65A}"/>
-										</Reference>
-									</ReferenceList>
-									<ObjectLists>
-										<ObjectList Name="Cues">
-											<MusicCue Name="Entry Cue" ID="{41E82540-A50E-47DB-9BF8-6047D60745E4}"/>
-											<MusicCue Name="Exit Cue" ID="{CBBB7464-D087-4383-BF43-10AB0CF64F66}">
-												<PropertyList>
-													<Property Name="CueType" Type="int16" Value="1"/>
-													<Property Name="TimeMs" Type="Real64" Value="10666.6666666667"/>
 												</PropertyList>
 											</MusicCue>
 										</ObjectList>

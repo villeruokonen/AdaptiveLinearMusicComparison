@@ -1,0 +1,3 @@
+Event	ID	Name			Wwise Object Path	Notes
+	2098013018	Play_SmallEnemy_TakeDamage			\SFX Events\Enemies\Play_SmallEnemy_TakeDamage	
+

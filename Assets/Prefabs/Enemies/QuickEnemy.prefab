@@ -323,13 +323,13 @@ CharacterController:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Height: 2
+  m_Height: 3
   m_Radius: 0.8
   m_SlopeLimit: 45
   m_StepOffset: 0.3
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
-  m_Center: {x: 0, y: 1, z: 0}
+  m_Center: {x: 0, y: 1.52, z: 0}
 --- !u!114 &8252197715809434228
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -381,6 +381,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _moveSpeed: 3.5
   _moveSpeedPerRound: 0.04
+  _maxSpeedMultiplier: 2.5
 --- !u!114 &7246026552481845596
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -902,7 +903,7 @@ MonoBehaviour:
   _defaultEvent:
     idInternal: 0
     valueGuidInternal: 
-    WwiseObjectReference: {fileID: 11400000, guid: 870bf7fb202674c49b0ebf997fb22211, type: 2}
+    WwiseObjectReference: {fileID: 11400000, guid: b246e8431caa3dc45a622defdaf865ed, type: 2}
   _responsibleObject: {fileID: 5704317224422207860}
 --- !u!1 &8207869510024130856
 GameObject:
@@ -976,5 +977,5 @@ MonoBehaviour:
   _defaultEvent:
     idInternal: 0
     valueGuidInternal: 
-    WwiseObjectReference: {fileID: 11400000, guid: c5e8af0b6273d834eb8a88b7420ffa63, type: 2}
+    WwiseObjectReference: {fileID: 11400000, guid: 91f7d0cfd78bc5a40a9caa466e8d3ab9, type: 2}
   _responsibleObject: {fileID: 5704317224422207860}

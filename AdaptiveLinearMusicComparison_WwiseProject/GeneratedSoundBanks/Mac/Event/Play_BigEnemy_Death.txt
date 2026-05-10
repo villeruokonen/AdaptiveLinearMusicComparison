@@ -1,0 +1,3 @@
+Event	ID	Name			Wwise Object Path	Notes
+	2979729747	Play_BigEnemy_Death			\SFX Events\Enemies\Play_BigEnemy_Death	
+

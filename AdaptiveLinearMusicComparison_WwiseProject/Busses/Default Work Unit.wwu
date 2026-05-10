@@ -9,6 +9,25 @@
 							<ObjectRef Name="System" ID="{0880252A-F0C3-4C57-A29A-6F30E247426D}" WorkUnitID="{9B2E82E5-8097-4C16-9DB7-3C6FE2DA0168}"/>
 						</Reference>
 					</ReferenceList>
+					<ObjectLists>
+						<ObjectList Name="Effects">
+							<EffectSlot Name="" ID="{6253F69B-B310-4167-91B2-1C963D06937A}" ShortID="354007453">
+								<ReferenceList>
+									<Reference Name="Effect">
+										<Custom CreatedFrom="{2144284E-7ADD-4341-86A4-4E468BEC9A2D}">
+											<Effect Name="Brick_Wall_Minus_1dB_Peak_Fast_Release (Custom)" ID="{6C1CF345-EAFA-4586-A38C-82E48B693795}" ShortID="736773777" PluginName="Wwise Peak Limiter" CompanyID="0" PluginID="110" PluginType="3">
+												<PropertyList>
+													<Property Name="Ratio" Type="Real32" Value="50"/>
+													<Property Name="ReleaseTime" Type="Real32" Value="0.02"/>
+													<Property Name="Threshold" Type="Real32" Value="-1"/>
+												</PropertyList>
+											</Effect>
+										</Custom>
+									</Reference>
+								</ReferenceList>
+							</EffectSlot>
+						</ObjectList>
+					</ObjectLists>
 				</Bus>
 			</ChildrenList>
 		</WorkUnit>

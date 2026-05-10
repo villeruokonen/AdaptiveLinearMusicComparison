@@ -1,0 +1,49 @@
+{
+ "SoundBanksInfo": {
+  "Platform": "Mac",
+  "BasePlatform": "Mac",
+  "SchemaVersion": "16",
+  "SoundBankVersion": "172",
+  "SoundBanks": [
+   {
+    "Id": "3044586746",
+    "Type": "Event",
+    "GUID": "{27005F00-F48D-4152-942B-B89AAA92CC56}",
+    "Language": "SFX",
+    "Hash": "{C96B0CE5-19A1-612E-58FD-F1F266C967A3}",
+    "ObjectPath": "Play_SmallEnemy_Death",
+    "ShortName": "Play_SmallEnemy_Death",
+    "Path": "Event/Play_SmallEnemy_Death.bnk",
+    "Media": [
+     {
+      "Id": "649930867",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "Squeak_02.wav",
+      "Path": "Media/649930867.wem",
+      "CachePath": "FE/{FEEABA1E-1EDF-A4F5-F0AD-427E8D1A6A0F}.wem"
+     }
+    ],
+    "Events": [
+     {
+      "Id": "3044586746",
+      "Name": "Play_SmallEnemy_Death",
+      "ObjectPath": "\\Events\\SFX Events\\Enemies\\Play_SmallEnemy_Death",
+      "GUID": "{27005F00-F48D-4152-942B-B89AAA92CC56}",
+      "MaxAttenuation": "100",
+      "DurationType": "OneShot",
+      "DurationMin": "0.2157806",
+      "DurationMax": "0.22861156",
+      "MediaRefs": [
+       {
+        "Id": "649930867"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "FileHash": "{95543014-1204-BF95-5C10-BBCAA8F9C920}"
+ }
+}
