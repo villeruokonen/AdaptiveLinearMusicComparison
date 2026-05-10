@@ -8,13 +8,23 @@ using Random = UnityEngine.Random;
 
 public class EnemySpawner : MonoBehaviour
 {
-    [SerializeField] private GameObject _enemyPrefab;
+    [System.Serializable]
+    public struct EnemyType
+    {
+        public GameObject prefab;
+        [Range(0f, 1f)] public float baseChance;
+        public float chanceIncreasePerRound;
+        [Min(1)] public int combatIntensityWeight;
+        [Min(1)] public int minRound;
+    }
+
+    [SerializeField] private EnemyType[] _enemyTypes;
     [SerializeField] private float _spawnRate;
     [SerializeField] private float _spawnRateJitter = 0.2f;
 
     private int _maxCount = 4;
 
-    private HashSet<PooledEnemy> _pool = new();
+    private Dictionary<int, HashSet<PooledEnemy>> _poolsByType = new();
 
     private int _totalSpawns;
 
@@ -44,30 +54,84 @@ public class EnemySpawner : MonoBehaviour
 
     private void CreateEnemy()
     {
-        if (_pool.Count == 0 || _pool.Count(e => e.Available) == 0)
+        if (_enemyTypes == null || _enemyTypes.Length == 0)
         {
-            var enemyObject = Instantiate(_enemyPrefab, transform.position, Quaternion.identity);
-            var enemy = enemyObject.GetComponent<Enemy>();
-            enemy.NetworkObject.Spawn();
-            enemy.InitializeForRound(_round);
+            Debug.LogError("No enemy types configured in EnemySpawner!");
+            return;
+        }
 
-            _pool.Add(new PooledEnemy(enemy));
+        int typeIndex = PickEnemyTypeIndex();
+        EnemyType selectedType = _enemyTypes[typeIndex];
+
+        if (!_poolsByType.ContainsKey(typeIndex))
+            _poolsByType[typeIndex] = new HashSet<PooledEnemy>();
+
+        HashSet<PooledEnemy> pool = _poolsByType[typeIndex];
+
+        if (pool.Count == 0 || pool.Count(e => e.Available) == 0)
+        {
+            var enemyObject = Instantiate(selectedType.prefab, transform.position, Quaternion.identity);
+            var enemy = enemyObject.GetComponent<Enemy>();
+            enemy.InitializeForRound(_round, selectedType.combatIntensityWeight);
+
+            pool.Add(new PooledEnemy(enemy));
         }
         else
         {
-            var pooledEnemy = _pool.First(e => e.Available);
-
-            StartCoroutine(ResetPooledEnemy(pooledEnemy));
+            var pooledEnemy = pool.First(e => e.Available);
+            StartCoroutine(ResetPooledEnemy(pooledEnemy, selectedType.combatIntensityWeight));
         }
     }
 
-    private IEnumerator ResetPooledEnemy(PooledEnemy pooledEnemy)
+    private int PickEnemyTypeIndex()
+    {
+        float[] adjustedChances = new float[_enemyTypes.Length];
+        float totalChance = 0f;
+
+        for (int i = 0; i < _enemyTypes.Length; i++)
+        {
+            if (_round < _enemyTypes[i].minRound)
+            {
+                adjustedChances[i] = 0f;
+                continue;
+            }
+
+            float adjustedChance = _enemyTypes[i].baseChance +
+                (_enemyTypes[i].chanceIncreasePerRound * Mathf.Max(0, _round - 1));
+            adjustedChances[i] = Mathf.Clamp01(adjustedChance);
+            totalChance += adjustedChances[i];
+        }
+
+        if (totalChance <= 0f)
+        {
+            for (int i = 0; i < _enemyTypes.Length; i++)
+            {
+                if (_round >= _enemyTypes[i].minRound)
+                    return i;
+            }
+
+            return 0;
+        }
+
+        float roll = Random.value * totalChance;
+        float accumulated = 0f;
+
+        for (int i = 0; i < adjustedChances.Length; i++)
+        {
+            accumulated += adjustedChances[i];
+            if (roll <= accumulated)
+                return i;
+        }
+
+        return _enemyTypes.Length - 1;
+    }
+
+    private IEnumerator ResetPooledEnemy(PooledEnemy pooledEnemy, int combatIntensityWeight)
     {
         pooledEnemy.Available = false;
         var enemy = pooledEnemy.Enemy;
-        Vector3 targetPosition = transform.position;
-        enemy.NetworkTransform.TeleportPosition(targetPosition);
-        enemy.InitializeForRound(_round);
+        enemy.InitializeForRound(_round, combatIntensityWeight);
+        enemy.SetPosition(transform.position);
 
         yield return new WaitForSeconds(0.1f);
         

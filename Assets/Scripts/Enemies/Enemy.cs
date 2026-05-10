@@ -8,31 +8,36 @@ using UnityEngine.Events;
 [RequireComponent(typeof(EnemyNavigation))]
 [RequireComponent(typeof(EnemyMovement))]
 [RequireComponent(typeof(MeleeAttack))]
-public class Enemy : NetworkBehaviour
+public class Enemy : MonoBehaviour
 {
     public UnityEvent OnDeath { get; } = new();
 
-    public NetworkTransform NetworkTransform => _networkTransform;
+    public int CombatIntensityWeight => _combatIntensityWeight;
 
     [SerializeField] private GameObject _corpse;
+
+    private IEnemyTargetable _currentTarget;
+    private Vector3 _lastTargetPosition;
+    private bool _hasLastTargetPosition;
+    private int _combatIntensityWeight = 1;
 
     private EnemyTargeting _targeting;
     private EnemyNavigation _navigation;
     private EnemyMovement _movement;
     private MeleeAttack _attack;
-    private NetworkTransform _networkTransform;
     private Health _health;
 
-    public void InitializeForRound(int round)
+    public void InitializeForRound(int round, int combatIntensityWeight)
     {
+        _currentTarget = null;
+        _hasLastTargetPosition = false;
+        _combatIntensityWeight = combatIntensityWeight;
+
         if (!_health)
         {
             _health = GetComponent<Health>();
             _health.OnDeath.AddListener(OnHealthDeath);
         }
-
-        if (!IsServer)
-            return;
 
         if (!_movement)
             _movement = GetComponent<EnemyMovement>();
@@ -48,12 +53,14 @@ public class Enemy : NetworkBehaviour
 
         _attack.CanAttack = true;
 
-        if (!_networkTransform)
-            _networkTransform = GetComponent<NetworkTransform>();
-
         _health.Initialize(round);
         _movement.Initialize(round);
         _attack.Initialize(round);
+    }
+
+    public void SetPosition(Vector3 position)
+    {
+        _movement.SetPosition(position);
     }
 
     private void OnHealthDeath()
@@ -73,15 +80,17 @@ public class Enemy : NetworkBehaviour
 
     private void Update()
     {
-        if (!IsServer)
-            return;
-
         if (!_health.IsDead)
         {
             if (_targeting.TryGetTarget(out var target))
             {
-                Vector3 nextPosition = _navigation.GetNextPosition(target.Position);
-                _movement.MoveTowards(nextPosition);
+                Vector3 targetNextPosition = GetPredictedTargetPosition(target);
+                _movement.MoveTowards(targetNextPosition);
+            }
+            else
+            {
+                _currentTarget = null;
+                _hasLastTargetPosition = false;
             }
         }
     }
@@ -90,5 +99,30 @@ public class Enemy : NetworkBehaviour
     {
         _health.ResetHealth();
         _attack.CanAttack = true;
+    }
+
+    private Vector3 GetPredictedTargetPosition(IEnemyTargetable target)
+    {
+        Vector3 targetPosition = target.Position;
+
+        if (!ReferenceEquals(_currentTarget, target))
+        {
+            _currentTarget = target;
+            _lastTargetPosition = targetPosition;
+            _hasLastTargetPosition = true;
+            return targetPosition;
+        }
+
+        if (!_hasLastTargetPosition)
+        {
+            _lastTargetPosition = targetPosition;
+            _hasLastTargetPosition = true;
+            return targetPosition;
+        }
+
+        Vector3 targetVelocity = (targetPosition - _lastTargetPosition) / Mathf.Max(Time.deltaTime, Mathf.Epsilon);
+        _lastTargetPosition = targetPosition;
+
+        return targetPosition + targetVelocity * Time.deltaTime;
     }
 }

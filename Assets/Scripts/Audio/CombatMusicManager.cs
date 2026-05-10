@@ -82,7 +82,7 @@ public class CombatMusicManager : MonoBehaviour
         if (_roundManager == null)
             return;
 
-        int livingEnemies = Mathf.Max(0, _roundManager.NumLivingEnemies);
+        int livingEnemies = Mathf.Max(0, _roundManager.NumLivingEnemiesForIntensity);
 
         if (livingEnemies == 0)
         {

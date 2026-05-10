@@ -3,20 +3,13 @@ using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.Events;
 
-public class RoundManager : NetworkBehaviour
+public class RoundManager : MonoBehaviour
 {
-
-    public int RoundNumber
-    {
-        get => _roundNumberNV.Value;
-        set
-        {
-            if (IsServer)
-                _roundNumberNV.Value = value;
-        }
-    }
+    public int RoundNumber { get; private set; } = 1;
 
     public int NumLivingEnemies => _spawner.GetNumLivingEnemies();
+
+    public int NumLivingEnemiesForIntensity => _spawner.GetNumLivingEnemiesForIntensity();
 
     private readonly NetworkVariable<int> _roundNumberNV = new(1);
 
@@ -33,15 +26,10 @@ public class RoundManager : NetworkBehaviour
         return Mathf.FloorToInt(baseCount * Mathf.Pow(1 + difficulty, roundNumber - 1));
     }
 
-    public override void OnNetworkSpawn()
+    public void Start()
     {
-        _roundNumberNV.OnValueChanged += (oldNum, newNum) => OnRoundNumberChanged.Invoke(newNum);
         OnRoundNumberChanged.Invoke(RoundNumber);
-
-        if (IsServer)
-        {
-            StartCoroutine(RoundRoutine());
-        }
+        StartCoroutine(RoundRoutine());
     }
 
     private IEnumerator RoundRoutine()
@@ -64,6 +52,7 @@ public class RoundManager : NetworkBehaviour
             }
 
             RoundNumber++;
+            OnRoundNumberChanged.Invoke(RoundNumber);
 
             foreach (var player in FindObjectsByType<Player>(default))
             {

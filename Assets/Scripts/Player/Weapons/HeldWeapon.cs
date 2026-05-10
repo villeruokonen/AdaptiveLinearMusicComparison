@@ -1,7 +1,7 @@
 using Unity.Netcode;
 using UnityEngine;
 
-public class HeldWeapon : NetworkBehaviour
+public class HeldWeapon : MonoBehaviour
 {
     [SerializeField] private Transform _shotOrigin;
     [SerializeField] private WeaponModel _model;
@@ -17,19 +17,16 @@ public class HeldWeapon : NetworkBehaviour
 
     public void Shoot()
     {
-        if (IsServer)
+        Ray ray = new(_shotOrigin.position, _shotOrigin.forward);
+        _lastOrigin = _shotOrigin.position;
+        if (Physics.SphereCast(ray, radius: _sphereCastRadius, maxDistance: 200, hitInfo: out var hit, layerMask: _layerMask))
         {
-            Ray ray = new(_shotOrigin.position, _shotOrigin.forward);
-            _lastOrigin = _shotOrigin.position;
-            if (Physics.SphereCast(ray, radius: _sphereCastRadius, maxDistance: 200, hitInfo: out var hit, layerMask: _layerMask))
+            if (hit.collider.TryGetComponent<IDamageable>(out var damageable))
             {
-                if (hit.collider.TryGetComponent<IDamageable>(out var damageable))
-                {
-                    damageable.Damage(Random.Range(_minDamage, _maxDamage));
-                    _lastHit = hit.point;
-                }
-                else _lastHit = null;
+                damageable.Damage(Random.Range(_minDamage, _maxDamage));
+                _lastHit = hit.point;
             }
+            else _lastHit = null;
         }
 
         _model.PlayShotEffects();

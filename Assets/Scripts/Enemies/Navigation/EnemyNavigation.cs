@@ -9,16 +9,14 @@ public class EnemyNavigation : MonoBehaviour
     private void Awake()
     {
         _agent = GetComponent<NavMeshAgent>();
-        _agent.updatePosition = false;
-        _agent.updateRotation = false;
+        _agent.updatePosition = true;
+        _agent.updateRotation = true;
     }
 
-    public Vector3 GetNextPosition(Vector3 destination)
+    public void SetDestination(Vector3 destination)
     {
-        if (_agent.destination != destination)
+        if (_agent.isOnNavMesh)
             _agent.SetDestination(destination);
-
-        return _agent.nextPosition;
     }
 
     private void Update()

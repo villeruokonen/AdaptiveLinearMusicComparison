@@ -5215,8 +5215,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7166341825288308478}
-  - component: {fileID: 6996657084595574594}
-  - component: {fileID: 34367446195157901}
   - component: {fileID: 1308977206109109528}
   - component: {fileID: 4932535936660393095}
   - component: {fileID: 4271775153039413522}
@@ -5246,77 +5244,6 @@ Transform:
   - {fileID: 9222655297850048160}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &6996657084595574594
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6349332637287922036}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  GlobalObjectIdHash: 447175612
-  InScenePlacedSourceGlobalObjectIdHash: 0
-  DeferredDespawnTick: 0
-  Ownership: 1
-  AlwaysReplicateAsRoot: 0
-  SynchronizeTransform: 1
-  ActiveSceneSynchronization: 0
-  SceneMigrationSynchronization: 0
-  SpawnWithObservers: 1
-  DontDestroyWithOwner: 0
-  AutoObjectParentSync: 1
-  SyncOwnerTransformWhenParented: 1
-  AllowOwnerToParent: 0
---- !u!114 &34367446195157901
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6349332637287922036}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e96cb6065543e43c4a752faaa1468eb1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  ShowTopMostFoldoutHeaderGroup: 1
-  NetworkTransformExpanded: 0
-  AutoOwnerAuthorityTickOffset: 1
-  PositionInterpolationType: 2
-  RotationInterpolationType: 2
-  ScaleInterpolationType: 0
-  PositionLerpSmoothing: 1
-  PositionMaxInterpolationTime: 0.1
-  RotationLerpSmoothing: 1
-  RotationMaxInterpolationTime: 0.1
-  ScaleLerpSmoothing: 1
-  ScaleMaxInterpolationTime: 0.1
-  AuthorityMode: 1
-  TickSyncChildren: 0
-  UseUnreliableDeltas: 0
-  SyncPositionX: 1
-  SyncPositionY: 1
-  SyncPositionZ: 1
-  SyncRotAngleX: 0
-  SyncRotAngleY: 1
-  SyncRotAngleZ: 0
-  SyncScaleX: 0
-  SyncScaleY: 0
-  SyncScaleZ: 0
-  PositionThreshold: 0.001
-  RotAngleThreshold: 0.01
-  ScaleThreshold: 0.01
-  UseQuaternionSynchronization: 0
-  UseQuaternionCompression: 0
-  UseHalfFloatPrecision: 1
-  InLocalSpace: 0
-  SwitchTransformSpaceWhenParented: 0
-  Interpolate: 1
-  SlerpPosition: 0
 --- !u!114 &1308977206109109528
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5329,7 +5256,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f3bd41791853b2b40bd2e6709886a2c1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ShowTopMostFoldoutHeaderGroup: 1
   _hud: {fileID: 5739234520098682381}
   _model: {fileID: 3923750683320131016}
 --- !u!114 &4932535936660393095
@@ -5344,8 +5270,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: be54fd477bc550f428a6618b34ac00aa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ShowTopMostFoldoutHeaderGroup: 1
-  _speed: 5
+  _speed: 7
 --- !u!143 &4271775153039413522
 CharacterController:
   m_ObjectHideFlags: 0
@@ -5383,9 +5308,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a5ce257072b845f448b6ef21efe4a6a9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ShowTopMostFoldoutHeaderGroup: 1
   _heldWeapon: {fileID: 5509436633939303857}
-  _fireRate: 0.1
+  _fireRate: 0.07
 --- !u!114 &4866603316272614211
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5398,7 +5322,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d79a6c03495f84d42b8948eab699dea6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ShowTopMostFoldoutHeaderGroup: 1
   OnDeath:
     m_PersistentCalls:
       m_Calls: []
@@ -5457,7 +5380,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 094afb4c4e658aa4c85640420932a44c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ShowTopMostFoldoutHeaderGroup: 1
   _shotOrigin: {fileID: 5698157325648386960}
   _model: {fileID: 593405434263244678}
   _layerMask:

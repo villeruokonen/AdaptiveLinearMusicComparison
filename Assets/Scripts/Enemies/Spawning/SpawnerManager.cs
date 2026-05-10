@@ -6,7 +6,7 @@ using Random = UnityEngine.Random;
 /// <summary>
 /// Manages all enemy spawners
 /// </summary>
-public class SpawnerManager : NetworkBehaviour
+public class SpawnerManager : MonoBehaviour
 {
     [SerializeField] private EnemySpawner[] _spawners;
 
@@ -29,6 +29,19 @@ public class SpawnerManager : NetworkBehaviour
         {
             if (!enemy.GetComponent<Health>().IsDead)
                 livingEnemies++;
+        }
+
+        return livingEnemies;
+    }
+
+    public int GetNumLivingEnemiesForIntensity()
+    {
+        var allEnemies = FindObjectsByType<Enemy>(FindObjectsSortMode.None);
+        int livingEnemies = 0;
+        foreach (var enemy in allEnemies)
+        {
+            if (!enemy.GetComponent<Health>().IsDead)
+                livingEnemies += enemy.CombatIntensityWeight;
         }
 
         return livingEnemies;

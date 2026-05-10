@@ -3,7 +3,7 @@ using Unity.Netcode;
 using UnityEngine;
 
 [RequireComponent(typeof(PlayerController), typeof(WeaponController), typeof(Health))]
-public class Player : NetworkBehaviour, IEnemyTargetable
+public class Player : MonoBehaviour, IEnemyTargetable
 {
     public Vector3 Position => transform.position;
 
@@ -27,46 +27,31 @@ public class Player : NetworkBehaviour, IEnemyTargetable
         _weapon = GetComponent<WeaponController>();
     }
 
-    public override void OnNetworkSpawn()
+    private void Start()
     {
         _health.OnDamaged.AddListener(OnTakeDamage);
         _health.OnDeath.AddListener(OnDeath);
         _health.OnResurrect.AddListener(OnResurrect);
-
-        if (IsLocalPlayer)
-        {
-            _controller.CanMove = true;
-        }
     }
 
     private void OnResurrect()
     {
-        if (IsLocalPlayer)
-        {
-            _controller.CanMove = true;
-            _weapon.CanShoot = true;
-        }
+        _controller.CanMove = true;
+        _weapon.CanShoot = true;
 
         _model.transform.eulerAngles = new Vector3(0, 0, 0);
     }
 
     private void OnDeath()
     {
-        if (IsLocalPlayer)
-        {
-            _controller.CanMove = false;
-            _weapon.CanShoot = false;
-        }
-
+        _controller.CanMove = false;
+        _weapon.CanShoot = false;
         _model.transform.eulerAngles = new Vector3(-90, 0, 0);
     }
 
     private void OnTakeDamage()
     {
-        if (IsLocalPlayer)
-        {
-            _hud.DamageEffect.ShowDamageFlash();
-            _hud.Healthbar.value = (float)_health.CurrentHealth / _health.MaxHealth;
-        }
+        _hud.DamageEffect.ShowDamageFlash();
+        _hud.Healthbar.value = (float)_health.CurrentHealth / _health.MaxHealth;
     }
 }

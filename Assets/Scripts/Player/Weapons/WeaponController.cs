@@ -4,7 +4,7 @@ using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class WeaponController : NetworkBehaviour
+public class WeaponController : MonoBehaviour
 {
     public bool CanShoot { get; set; }
 
@@ -16,17 +16,12 @@ public class WeaponController : NetworkBehaviour
 
     private WeaponInput _input;
 
-    public override void OnNetworkSpawn()
+    public void Start()
     {
-        if (!IsOwner)
-        {
-            return;
-        }
-
         Initialize();
     }
 
-    public override void OnDestroy()
+    public void OnDestroy()
     {
         _input?.Dispose();
     }
@@ -73,29 +68,13 @@ public class WeaponController : NetworkBehaviour
     {
         while (_firing && CanShoot)
         {
-            OnFired();
-
-            if (!IsServer)
-                FireServerRpc();
+            FireHeldWeapon();
 
             yield return new WaitForSeconds(_fireRate);
         }
     }
 
-    [Rpc(SendTo.Server)]
-    private void FireServerRpc()
-    {
-        _heldWeapon.Shoot();
-        OnFiredRpc();
-    }
-
-    [Rpc(SendTo.NotOwner)]
-    private void OnFiredRpc()
-    {
-        OnFired();
-    }
-
-    private void OnFired()
+    private void FireHeldWeapon()
     {
         _heldWeapon.Shoot();
     }

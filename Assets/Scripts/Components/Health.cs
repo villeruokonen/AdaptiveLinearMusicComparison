@@ -3,26 +3,20 @@ using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.Events;
 
-public class Health : NetworkBehaviour, IDamageable
+public class Health : MonoBehaviour, IDamageable
 {
     public UnityEvent OnDeath = new();
     public UnityEvent OnResurrect = new();
     public UnityEvent OnDamaged = new();
 
-    public bool IsDead => _deadNV.Value;
+    public bool IsDead => _isDead;
 
     public int MaxHealth => _maxHealth;
 
     public int CurrentHealth
     {
-        get => _healthNV.Value;
-        set
-        {
-            if (IsServer)
-            {
-                _healthNV.Value = value;
-            }
-        }
+        get => _health;
+        set => _health = value;
     }
 
     [SerializeField] private int _maxHealth = 100;
@@ -32,35 +26,22 @@ public class Health : NetworkBehaviour, IDamageable
 
     private int _baseMaxHealth;
 
-    private NetworkVariable<bool> _deadNV = new(false);
-
-    private NetworkVariable<int> _healthNV = new();
-
     private float _damageIntervalTimer;
 
     private bool _canTakeDamage = true;
+
+    private bool _isDead;
+
+    private int _health;
 
     private void Awake()
     {
         _baseMaxHealth = _maxHealth;
     }
 
-    public override void OnNetworkSpawn()
+    public void Start()
     {
-        if (IsServer)
-        {
-            ResetHealth();
-        }
-
-        _deadNV.OnValueChanged += OnIsDeadChanged;
-    }
-
-    private void OnIsDeadChanged(bool wasDead, bool isDead)
-    {
-        if (!wasDead && isDead) 
-            OnDeath.Invoke();
-        else if (wasDead && !isDead) 
-            OnResurrect.Invoke();
+        ResetHealth();
     }
 
     private void Update()
@@ -76,40 +57,30 @@ public class Health : NetworkBehaviour, IDamageable
 
     public void Damage(int damageAmount)
     {
-        if (!IsServer)
-            return;
-
         if (IsDead)
             return;
 
         if (!_canTakeDamage)
             return;
-        
+
         _damageIntervalTimer = 0;
 
         CurrentHealth = Mathf.Max(0, CurrentHealth - damageAmount);
 
         if (CurrentHealth == 0)
         {
-            _deadNV.Value = true;
+            _isDead = true;
+            OnDeath.Invoke();
         }
 
-        OnDamagedRpc();
+        OnDamaged.Invoke();
     }
 
     public void ResetHealth()
     {
-        if (!IsServer)
-            return;
-        
         CurrentHealth = _maxHealth;
-        _deadNV.Value = false;
-    }
-
-    [Rpc(SendTo.Everyone)]
-    private void OnDamagedRpc()
-    {
-        OnDamaged.Invoke();
+        _isDead = false;
+        OnResurrect.Invoke();
     }
 
     public void Initialize(int round)

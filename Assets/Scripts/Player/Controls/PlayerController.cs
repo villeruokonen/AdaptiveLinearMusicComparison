@@ -2,9 +2,9 @@ using Unity.Netcode;
 using UnityEngine;
 
 [RequireComponent(typeof(CharacterController))]
-public class PlayerController : NetworkBehaviour
+public class PlayerController : MonoBehaviour
 {
-    public bool CanMove { get; set; }
+    public bool CanMove { get; set; } = true;
 
     [SerializeField] private float _speed = 5;
 
@@ -15,8 +15,6 @@ public class PlayerController : NetworkBehaviour
 
     private Vector3 _lastMovement;
 
-    private ControlInput _input;
-
     private Vector3 _velocity;
 
     private Quaternion _targetRotation;
@@ -26,19 +24,9 @@ public class PlayerController : NetworkBehaviour
         _controller = GetComponent<CharacterController>();
     }
 
-    public override void OnNetworkSpawn()
+    public void Start()
     {
-        if (!IsOwner)
-        {
-            return;
-        }
-
         Initialize();
-    }
-
-    public override void OnDestroy()
-    {
-        _input?.Dispose();
     }
 
     private void Initialize()
@@ -52,11 +40,6 @@ public class PlayerController : NetworkBehaviour
 
     private void Update()
     {
-        if (!IsOwner)
-        {
-            return;
-        }
-
         Vector3 desiredMovement = _movement.GetMovement();
 
         if (CanMove && desiredMovement.sqrMagnitude > 0.01f)
