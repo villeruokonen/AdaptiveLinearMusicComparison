@@ -18,6 +18,39 @@
 						</Event>
 					</ChildrenList>
 				</Folder>
+				<Folder Name="Enemies" ID="{5BA60318-A058-4B77-9675-211569D5B53F}" ShortID="638321108">
+					<ChildrenList>
+						<Event Name="Play_Enemy_TakeDamage" ID="{8D050E62-F162-48EE-955A-F54209ADE00D}">
+							<ChildrenList>
+								<Action Name="" ID="{5F73B847-ED0E-4B70-8F25-82E8289BF168}" ShortID="683932264">
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="Enemy Damage Squeak" ID="{B41A2CC6-58AB-4F98-8FCC-B50D6D12357A}" WorkUnitID="{D1A7BCC0-6214-4D15-B6E7-F6F4E3A6DE00}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+								<Action Name="" ID="{BF2CE0A2-FB54-4045-B391-B03BFE0A80D8}" ShortID="1014129179">
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="Enemy Damage Impact" ID="{31711C5A-B333-4A48-A69C-626709C49020}" WorkUnitID="{D1A7BCC0-6214-4D15-B6E7-F6F4E3A6DE00}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+							</ChildrenList>
+						</Event>
+						<Event Name="Play_Enemy_Death" ID="{13AF73B9-F4CC-4220-B327-8558A039DDE0}">
+							<ChildrenList>
+								<Action Name="" ID="{78DC7E98-BBAE-410F-9E12-D2AA87D99D6F}" ShortID="431351843">
+									<ReferenceList>
+										<Reference Name="Target">
+											<ObjectRef Name="Enemy Death" ID="{2102FA5A-4550-4FCE-BA66-4094E3EBC7D4}" WorkUnitID="{D1A7BCC0-6214-4D15-B6E7-F6F4E3A6DE00}"/>
+										</Reference>
+									</ReferenceList>
+								</Action>
+							</ChildrenList>
+						</Event>
+					</ChildrenList>
+				</Folder>
 			</ChildrenList>
 		</WorkUnit>
 	</Events>

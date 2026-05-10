@@ -1,5 +1,5 @@
 Event	ID	Name			Wwise Object Path	Notes
-	189452324	Play_Combat01_Vertical			\Default Work Unit\Play_Combat01_Vertical	
+	189452324	Play_Combat01_Vertical			\Music Events\Play_Combat01_Vertical	
 
 State Group	ID	Name			Wwise Object Path	Notes
 	1071758680	CombatState			\Default Work Unit\CombatState	

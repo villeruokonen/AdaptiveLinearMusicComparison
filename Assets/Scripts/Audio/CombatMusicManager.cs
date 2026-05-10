@@ -23,11 +23,14 @@ public class CombatMusicManager : MonoBehaviour
     [SerializeField, Min(0.1f)] private float _intensityUpdateInterval = 0.25f;
     [SerializeField, Range(0f, 1f)] private float _mediumThreshold = 0.35f;
     [SerializeField, Range(0f, 1f)] private float _highThreshold = 0.7f;
+    [SerializeField, Min(1)] private int _maxEnemiesForIntensity = 6;
 
     private static readonly WaitForSeconds _fallbackUpdateInterval = new WaitForSeconds(0.25f);
 
     private Coroutine _intensityRoutine;
     private MusicIntensity? _currentIntensity;
+    private int _growthRound = -1;
+    private MusicIntensity _maxIntensityThisRound = MusicIntensity.OutOfCombat;
 
     private void Start()
     {
@@ -83,16 +86,39 @@ public class CombatMusicManager : MonoBehaviour
 
         if (livingEnemies == 0)
         {
+            // All enemies dead -> force out of combat and reset hysteresis
+            _growthRound = -1;
+            _maxIntensityThisRound = MusicIntensity.OutOfCombat;
             ApplyIntensity(MusicIntensity.OutOfCombat);
             return;
         }
 
-        int expectedEnemies = Mathf.Max(1, _roundManager.GetNumEnemies(_roundManager.RoundNumber));
-
-        float combatPressure = Mathf.Clamp01((float)livingEnemies / expectedEnemies);
+        // Intensity now based on absolute living enemy count, not expected total.
+        float combatPressure = Mathf.Clamp01((float)livingEnemies / Mathf.Max(1, _maxEnemiesForIntensity));
         MusicIntensity nextIntensity = EvaluateIntensity(combatPressure, _roundManager.RoundNumber);
 
-        ApplyIntensity(nextIntensity);
+        int currentRound = _roundManager.RoundNumber;
+
+        // If we've entered a new round, start hysteresis from the current
+        // applied intensity so intensity won't decrease during this round.
+        if (_growthRound != currentRound)
+        {
+            _growthRound = currentRound;
+            _maxIntensityThisRound = _currentIntensity ?? MusicIntensity.Low;
+        }
+
+        // Allow intensity to grow within the round, but prevent decreases.
+        MusicIntensity allowedIntensity = nextIntensity;
+        if (_maxIntensityThisRound < nextIntensity)
+        {
+            _maxIntensityThisRound = nextIntensity;
+        }
+        else
+        {
+            allowedIntensity = _maxIntensityThisRound;
+        }
+
+        ApplyIntensity(allowedIntensity);
     }
 
     private MusicIntensity EvaluateIntensity(float combatPressure, int round)

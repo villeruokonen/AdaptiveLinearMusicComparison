@@ -28,7 +28,7 @@ public class RoundManager : NetworkBehaviour
     public int GetNumEnemies(int roundNumber)
     {
         const int baseCount = 10;
-        const float difficulty = 0.077f;
+        const float difficulty = 0.08f;
 
         return Mathf.FloorToInt(baseCount * Mathf.Pow(1 + difficulty, roundNumber - 1));
     }
@@ -51,19 +51,17 @@ public class RoundManager : NetworkBehaviour
             int round = RoundNumber;
             int numEnemies = GetNumEnemies(round);
 
-            _spawner.SpawnEnemies(numEnemies);
+            _spawner.SpawnEnemies(numEnemies, round);
 
             while (_spawner.GetNumRemainingEnemiesToSpawn() > 0)
             {
-                yield return new WaitForSeconds(1);
+                yield return new WaitForSeconds(3);
             }
 
             while (_spawner.GetNumLivingEnemies() > 0)
             {
-                yield return new WaitForSeconds(1);
+                yield return new WaitForSeconds(3);
             }
-
-            Debug.Log("Round complete");
 
             RoundNumber++;
 

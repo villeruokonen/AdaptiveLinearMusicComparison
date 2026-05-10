@@ -34,7 +34,7 @@ public class SpawnerManager : NetworkBehaviour
         return livingEnemies;
     }
 
-    public void SpawnEnemies(int numEnemies)
+    public void SpawnEnemies(int numEnemies, int round)
     {
         int enemiesToAssign = numEnemies;
         int variation = 1;
@@ -46,7 +46,7 @@ public class SpawnerManager : NetworkBehaviour
 
             int actualAssignments = Mathf.Min(numEnemiesPerSpawner + Random.Range(-variation, variation + 1), enemiesToAssign);
 
-            spawner.SpawnEnemies(actualAssignments);
+            spawner.SpawnEnemies(actualAssignments, round);
             enemiesToAssign -= actualAssignments;
         }
     }

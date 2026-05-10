@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -8,13 +9,25 @@ public class MeleeAttack : MonoBehaviour
     public UnityEvent OnAttack = new();
 
     [SerializeField] private float _attackRate = 0.66f;
+    [SerializeField] private float _attackRateReductionPerRound = 0.08f;
+    [SerializeField] private float _minimumAttackRate = 0.2f;
     [SerializeField] private int _damage = 10;
+    [SerializeField] private int _damagePerRound = 2;
 
     [SerializeField] private float _attackRange = 1;
 
     [SerializeField] private LayerMask _layerMask;
 
+    private float _baseAttackRate;
+    private int _baseDamage;
+
     private float _attackTimer;
+
+    private void Awake()
+    {
+        _baseAttackRate = _attackRate;
+        _baseDamage = _damage;
+    }
 
     private void Update()
     {
@@ -53,5 +66,13 @@ public class MeleeAttack : MonoBehaviour
             target.Damage(_damage);
             OnAttack.Invoke();
         }
+    }
+
+    public void Initialize(int round)
+    {
+        int effectiveRound = Mathf.Max(1, round);
+        float attackMultiplier = 1f + _attackRateReductionPerRound * (effectiveRound - 1);
+        _attackRate = Mathf.Max(_minimumAttackRate, _baseAttackRate / attackMultiplier);
+        _damage = _baseDamage + _damagePerRound * (effectiveRound - 1);
     }
 }

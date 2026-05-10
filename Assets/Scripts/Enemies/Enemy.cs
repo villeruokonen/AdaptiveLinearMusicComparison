@@ -14,6 +14,8 @@ public class Enemy : NetworkBehaviour
 
     public NetworkTransform NetworkTransform => _networkTransform;
 
+    [SerializeField] private GameObject _corpse;
+
     private EnemyTargeting _targeting;
     private EnemyNavigation _navigation;
     private EnemyMovement _movement;
@@ -21,28 +23,52 @@ public class Enemy : NetworkBehaviour
     private NetworkTransform _networkTransform;
     private Health _health;
 
-    public override void OnNetworkSpawn()
+    public void InitializeForRound(int round)
     {
+        if (!_health)
+        {
+            _health = GetComponent<Health>();
+            _health.OnDeath.AddListener(OnHealthDeath);
+        }
+
         if (!IsServer)
             return;
 
-        _health = GetComponent<Health>();
-        _health.OnDeath.AddListener(OnHealthDeath);
+        if (!_movement)
+            _movement = GetComponent<EnemyMovement>();
 
-        _movement = GetComponent<EnemyMovement>();
-        _navigation = GetComponent<EnemyNavigation>();
-        _targeting = GetComponent<EnemyTargeting>();
-        _attack = GetComponent<MeleeAttack>();
+        if (!_navigation)
+            _navigation = GetComponent<EnemyNavigation>();
+
+        if (!_targeting)
+            _targeting = GetComponent<EnemyTargeting>();
+
+        if (!_attack)
+            _attack = GetComponent<MeleeAttack>();
+
         _attack.CanAttack = true;
-        _networkTransform = GetComponent<NetworkTransform>();
 
-        _movement.Initialize();
+        if (!_networkTransform)
+            _networkTransform = GetComponent<NetworkTransform>();
+
+        _health.Initialize(round);
+        _movement.Initialize(round);
+        _attack.Initialize(round);
     }
 
     private void OnHealthDeath()
     {
         _attack.CanAttack = false;
         OnDeath.Invoke();
+
+        var corpseInstance = Instantiate(_corpse, transform.position, transform.rotation);
+        if (corpseInstance.TryGetComponent<Rigidbody>(out var rb))
+        {
+            float speed = Random.Range(2f, 5f);
+            rb.angularVelocity = Random.insideUnitSphere * speed;
+        }
+
+        Destroy(corpseInstance, 3);
     }
 
     private void Update()

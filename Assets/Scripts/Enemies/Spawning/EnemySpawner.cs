@@ -18,12 +18,15 @@ public class EnemySpawner : MonoBehaviour
 
     private int _totalSpawns;
 
+    private int _round;
+
     public int RemainingEnemiesToSpawn => _maxCount - _totalSpawns;
 
-    public void SpawnEnemies(int maxCount)
+    public void SpawnEnemies(int maxCount, int round)
     {
         _maxCount = maxCount;
         _totalSpawns = 0;
+        _round = round;
 
         StartCoroutine(SpawnRoutine());
     }
@@ -32,10 +35,10 @@ public class EnemySpawner : MonoBehaviour
     {
         while (_totalSpawns < _maxCount)
         {
+            yield return new WaitForSeconds(_spawnRate + Random.Range(-_spawnRateJitter, _spawnRateJitter));
+
             CreateEnemy();
             _totalSpawns++;
-
-            yield return new WaitForSeconds(_spawnRate + Random.Range(-_spawnRateJitter, _spawnRateJitter));
         }
     }
 
@@ -46,6 +49,7 @@ public class EnemySpawner : MonoBehaviour
             var enemyObject = Instantiate(_enemyPrefab, transform.position, Quaternion.identity);
             var enemy = enemyObject.GetComponent<Enemy>();
             enemy.NetworkObject.Spawn();
+            enemy.InitializeForRound(_round);
 
             _pool.Add(new PooledEnemy(enemy));
         }
@@ -63,6 +67,7 @@ public class EnemySpawner : MonoBehaviour
         var enemy = pooledEnemy.Enemy;
         Vector3 targetPosition = transform.position;
         enemy.NetworkTransform.TeleportPosition(targetPosition);
+        enemy.InitializeForRound(_round);
 
         yield return new WaitForSeconds(0.1f);
         

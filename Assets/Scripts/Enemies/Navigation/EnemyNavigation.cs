@@ -10,6 +10,7 @@ public class EnemyNavigation : MonoBehaviour
     {
         _agent = GetComponent<NavMeshAgent>();
         _agent.updatePosition = false;
+        _agent.updateRotation = false;
     }
 
     public Vector3 GetNextPosition(Vector3 destination)

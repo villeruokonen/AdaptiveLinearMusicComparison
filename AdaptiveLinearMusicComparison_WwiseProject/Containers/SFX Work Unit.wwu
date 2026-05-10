@@ -5,6 +5,7 @@
 			<ChildrenList>
 				<PropertyContainer Name="SFX" ID="{6401E6AE-A88C-4798-BCE7-5AFF58157D56}" ShortID="1045136302">
 					<PropertyList>
+						<Property Name="3DSpatialization" Type="int16" Value="2"/>
 						<Property Name="Pitch" Type="int32">
 							<ModifierList>
 								<ModifierInfo>
@@ -20,6 +21,9 @@
 						</Property>
 					</PropertyList>
 					<ReferenceList>
+						<Reference Name="Attenuation">
+							<ObjectRef Name="Physically_Based" ID="{7AF96D5E-B0A7-4524-B96B-04F53DEAEC94}" WorkUnitID="{E312AA2F-7D32-49AE-9B3F-853E8C0370AC}"/>
+						</Reference>
 						<Reference Name="Conversion">
 							<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{7FD67484-84D6-413D-B99F-D35304828D7F}"/>
 						</Reference>
@@ -33,11 +37,19 @@
 								<RandomSequenceContainer Name="GunShot" ID="{370F110E-2F34-4B9F-AB69-CF1036A6FBBE}" ShortID="386323169">
 									<PropertyList>
 										<Property Name="Pitch" Type="int32">
+											<ValueList>
+												<Value>270</Value>
+											</ValueList>
 											<ModifierList>
 												<ModifierInfo>
 													<Modifier Name="" ID="{4C5AE540-0126-4E24-BF5E-046A7D9D38DD}"/>
 												</ModifierInfo>
 											</ModifierList>
+										</Property>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-14</Value>
+											</ValueList>
 										</Property>
 									</PropertyList>
 									<ReferenceList>
@@ -78,6 +90,180 @@
 											</ChildrenList>
 											<ActiveSourceList>
 												<ActiveSource Name="GunShot" ID="{6AD9C1AD-BB4F-46AC-9519-7A5A3231FF15}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+									</ChildrenList>
+								</RandomSequenceContainer>
+							</ChildrenList>
+						</Folder>
+						<Folder Name="Enemies" ID="{3B528CF7-C523-49AB-8E93-7A6ED012FB89}" ShortID="880765740">
+							<ChildrenList>
+								<RandomSequenceContainer Name="Enemy Damage Squeak" ID="{B41A2CC6-58AB-4F98-8FCC-B50D6D12357A}" ShortID="508036034">
+									<PropertyList>
+										<Property Name="RandomAvoidRepeatingCount" Type="int32" Value="2"/>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-6</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{7FD67484-84D6-413D-B99F-D35304828D7F}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{9FA08318-4B9F-4D79-9D78-3589FF1DC65A}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<Sound Name="squeak_01" ID="{45FD4640-FCD9-4115-A29D-C356E0431E90}" ShortID="689726127">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{7FD67484-84D6-413D-B99F-D35304828D7F}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{9FA08318-4B9F-4D79-9D78-3589FF1DC65A}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="squeak_01" ID="{79A3DEBC-A853-4F0D-8F04-F8A2657B1F5A}">
+													<Language>SFX</Language>
+													<AudioFile>squeak_01.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="582057193"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="squeak_01" ID="{79A3DEBC-A853-4F0D-8F04-F8A2657B1F5A}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+										<Sound Name="squeak_04" ID="{C2F6D4D3-39C5-4873-8DA3-1D97BEFCC0B9}" ShortID="463882772">
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{7FD67484-84D6-413D-B99F-D35304828D7F}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{9FA08318-4B9F-4D79-9D78-3589FF1DC65A}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="squeak_04" ID="{EAED99DD-83A6-41AE-9A8A-37E2D08B5FCE}">
+													<Language>SFX</Language>
+													<AudioFile>squeak_04.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="689623492"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="squeak_04" ID="{EAED99DD-83A6-41AE-9A8A-37E2D08B5FCE}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+									</ChildrenList>
+								</RandomSequenceContainer>
+								<RandomSequenceContainer Name="Enemy Damage Impact" ID="{31711C5A-B333-4A48-A69C-626709C49020}" ShortID="468609516">
+									<PropertyList>
+										<Property Name="RandomAvoidRepeatingCount" Type="int32" Value="2"/>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-8</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{7FD67484-84D6-413D-B99F-D35304828D7F}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{9FA08318-4B9F-4D79-9D78-3589FF1DC65A}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<Sound Name="bulletimpact_flesh01" ID="{0C2E9D1A-7678-42E6-BD8C-82823E020EF9}" ShortID="465845837">
+											<PropertyList>
+												<Property Name="Pitch" Type="int32">
+													<ValueList>
+														<Value>400</Value>
+													</ValueList>
+												</Property>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{7FD67484-84D6-413D-B99F-D35304828D7F}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{9FA08318-4B9F-4D79-9D78-3589FF1DC65A}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="bulletimpact_flesh01" ID="{B329542B-278F-4368-95D3-208F74662529}">
+													<PropertyList>
+														<Property Name="FadeInDuration" Type="Real64" Value="0.02589"/>
+														<Property Name="FadeOutDuration" Type="Real64" Value="0.11686"/>
+														<Property Name="LoopBegin" Type="Real64" Value="0.11558"/>
+														<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+														<Property Name="TrimBegin" Type="Real64" Value="0.00773"/>
+														<Property Name="TrimEnd" Type="Real64" Value="0.1769"/>
+													</PropertyList>
+													<Language>SFX</Language>
+													<AudioFile>bulletimpact_flesh01.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="450197042"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="bulletimpact_flesh01" ID="{B329542B-278F-4368-95D3-208F74662529}" Platform="Linked"/>
+											</ActiveSourceList>
+										</Sound>
+									</ChildrenList>
+								</RandomSequenceContainer>
+								<RandomSequenceContainer Name="Enemy Death" ID="{2102FA5A-4550-4FCE-BA66-4094E3EBC7D4}" ShortID="969459617">
+									<PropertyList>
+										<Property Name="RandomAvoidRepeatingCount" Type="int32" Value="2"/>
+										<Property Name="Volume" Type="Real64">
+											<ValueList>
+												<Value>-4</Value>
+											</ValueList>
+										</Property>
+									</PropertyList>
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{7FD67484-84D6-413D-B99F-D35304828D7F}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{9FA08318-4B9F-4D79-9D78-3589FF1DC65A}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<Sound Name="Squeak_02" ID="{87B43035-3DA4-4A6A-B797-46C22B636948}" ShortID="443067087">
+											<PropertyList>
+												<Property Name="Weight" Type="Real64">
+													<ValueList>
+														<Value>13</Value>
+													</ValueList>
+												</Property>
+											</PropertyList>
+											<ReferenceList>
+												<Reference Name="Conversion">
+													<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{7FD67484-84D6-413D-B99F-D35304828D7F}"/>
+												</Reference>
+												<Reference Name="OutputBus">
+													<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{9FA08318-4B9F-4D79-9D78-3589FF1DC65A}"/>
+												</Reference>
+											</ReferenceList>
+											<ChildrenList>
+												<AudioFileSource Name="Squeak_02" ID="{8196BBFE-E6CF-4F32-9D18-82327A44060A}">
+													<Language>SFX</Language>
+													<AudioFile>Squeak_02.wav</AudioFile>
+													<MediaIDList>
+														<MediaID ID="649930867"/>
+													</MediaIDList>
+												</AudioFileSource>
+											</ChildrenList>
+											<ActiveSourceList>
+												<ActiveSource Name="Squeak_02" ID="{8196BBFE-E6CF-4F32-9D18-82327A44060A}" Platform="Linked"/>
 											</ActiveSourceList>
 										</Sound>
 									</ChildrenList>

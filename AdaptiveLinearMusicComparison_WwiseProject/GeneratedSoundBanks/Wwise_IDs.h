@@ -15,6 +15,8 @@ namespace AK
     {
         static const AkUniqueID PLAY_COMBAT01_HORIZONTAL = 931963870U;
         static const AkUniqueID PLAY_COMBAT01_VERTICAL = 189452324U;
+        static const AkUniqueID PLAY_ENEMY_DEATH = 3046156865U;
+        static const AkUniqueID PLAY_ENEMY_TAKEDAMAGE = 2196381583U;
         static const AkUniqueID PLAY_GUNSHOT = 3955959628U;
     } // namespace EVENTS
 

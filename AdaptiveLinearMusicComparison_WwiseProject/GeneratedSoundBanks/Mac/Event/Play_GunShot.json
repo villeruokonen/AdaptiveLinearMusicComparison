@@ -10,7 +10,7 @@
     "Type": "Event",
     "GUID": "{229553EF-327B-4957-9085-CDF287DBE561}",
     "Language": "SFX",
-    "Hash": "{31BFA3E0-0FAA-8C58-8BE7-ADAB8D994095}",
+    "Hash": "{6E9D37C6-3E9A-8A43-EA67-B9CDA7ACBD07}",
     "ObjectPath": "Play_GunShot",
     "ShortName": "Play_GunShot",
     "Path": "Event/Play_GunShot.bnk",
@@ -31,9 +31,10 @@
       "Name": "Play_GunShot",
       "ObjectPath": "\\Events\\SFX Events\\Guns\\Play_GunShot",
       "GUID": "{229553EF-327B-4957-9085-CDF287DBE561}",
+      "MaxAttenuation": "100",
       "DurationType": "OneShot",
-      "DurationMin": "0.34197924",
-      "DurationMax": "0.36231437",
+      "DurationMin": "0.2925957",
+      "DurationMax": "0.30999437",
       "MediaRefs": [
        {
         "Id": "868868458"
@@ -43,6 +44,6 @@
     ]
    }
   ],
-  "FileHash": "{6198270E-B14B-A4AA-B555-5E69299A2217}"
+  "FileHash": "{0021E3DC-2F49-EBE8-4B87-8F904C846621}"
  }
 }

@@ -5359,7 +5359,7 @@ CharacterController:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 2
   m_LayerOverridePriority: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
@@ -5409,6 +5409,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   _maxHealth: 100
+  _healthPerRound: 0.15
   _minDamageInterval: 0.5
 --- !u!1 &8351736245566408997
 GameObject:
@@ -5462,7 +5463,7 @@ MonoBehaviour:
   _layerMask:
     serializedVersion: 2
     m_Bits: 1
-  _sphereCastRadius: 0.05
+  _sphereCastRadius: 0.2
   _minDamage: 10
   _maxDamage: 15
 --- !u!1 &8357471989507282098
@@ -5603,6 +5604,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2624462359702010646, guid: e89ce33b8d13fed48a0a19b8f09a8c09, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3106240704682896662, guid: e89ce33b8d13fed48a0a19b8f09a8c09, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3106240704682896662, guid: e89ce33b8d13fed48a0a19b8f09a8c09, type: 3}
+      propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8599900127814826867, guid: e89ce33b8d13fed48a0a19b8f09a8c09, type: 3}

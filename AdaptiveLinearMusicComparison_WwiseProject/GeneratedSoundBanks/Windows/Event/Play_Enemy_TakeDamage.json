@@ -1,0 +1,73 @@
+{
+ "SoundBanksInfo": {
+  "Platform": "Windows",
+  "BasePlatform": "Windows",
+  "SchemaVersion": "16",
+  "SoundBankVersion": "172",
+  "SoundBanks": [
+   {
+    "Id": "2196381583",
+    "Type": "Event",
+    "GUID": "{8D050E62-F162-48EE-955A-F54209ADE00D}",
+    "Language": "SFX",
+    "Hash": "{D2A6DFEC-4C75-4610-E9F6-6BF03DC0C67F}",
+    "ObjectPath": "Play_Enemy_TakeDamage",
+    "ShortName": "Play_Enemy_TakeDamage",
+    "Path": "Event/Play_Enemy_TakeDamage.bnk",
+    "Media": [
+     {
+      "Id": "450197042",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "bulletimpact_flesh01.wav",
+      "Path": "Media/450197042.wem",
+      "CachePath": "15/{1500A0AC-0E51-BCDA-9681-4CDA87223A99}.wem"
+     },
+     {
+      "Id": "582057193",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "squeak_01.wav",
+      "Path": "Media/582057193.wem",
+      "CachePath": "3F/{3FAB9088-AC6E-1680-26F3-84624DF17FCA}.wem"
+     },
+     {
+      "Id": "689623492",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "squeak_04.wav",
+      "Path": "Media/689623492.wem",
+      "CachePath": "2D/{2D983245-F264-0813-07F3-8ED9D621B997}.wem"
+     }
+    ],
+    "Events": [
+     {
+      "Id": "2196381583",
+      "Name": "Play_Enemy_TakeDamage",
+      "ObjectPath": "\\Events\\SFX Events\\Enemies\\Play_Enemy_TakeDamage",
+      "GUID": "{8D050E62-F162-48EE-955A-F54209ADE00D}",
+      "MaxAttenuation": "100",
+      "DurationType": "OneShot",
+      "DurationMin": "0.15650256",
+      "DurationMax": "0.19419035",
+      "MediaRefs": [
+       {
+        "Id": "450197042"
+       },
+       {
+        "Id": "582057193"
+       },
+       {
+        "Id": "689623492"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "FileHash": "{EBD9B753-FB4F-9F09-B969-AA42D0B304A6}"
+ }
+}

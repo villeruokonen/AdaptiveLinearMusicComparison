@@ -10,7 +10,7 @@
     "Type": "User",
     "GUID": "{701ECBBD-9C7B-4030-8CDB-749EE5D1C7B9}",
     "Language": "SFX",
-    "Hash": "{A3C620AF-D7AF-DE2F-FCDB-4F6096C20130}",
+    "Hash": "{5CC34AF4-BDB1-C44D-5FA2-95BFDB8A5252}",
     "ObjectPath": "Init",
     "ShortName": "Init",
     "Path": "Init.bnk",
@@ -84,6 +84,6 @@
     ]
    }
   ],
-  "FileHash": "{4F1CB7DA-E481-019C-6DC8-C2F022852E7A}"
+  "FileHash": "{676401CC-A1AC-1346-4F32-7A92F26B7A72}"
  }
 }

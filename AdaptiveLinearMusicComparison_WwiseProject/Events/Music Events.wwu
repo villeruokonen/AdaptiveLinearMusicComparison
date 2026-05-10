@@ -8,7 +8,7 @@
 						<Action Name="" ID="{DCE0722F-8AD7-4286-92AE-39BC8CA100F7}" ShortID="794635047">
 							<ReferenceList>
 								<Reference Name="Target">
-									<ObjectRef Name="Combat01" ID="{E26FDB7C-0D45-4587-BFFD-A8DA7DA063AA}" WorkUnitID="{E7A64BD7-3631-45F4-BCA1-DFCE3FEB6E4E}"/>
+									<ObjectRef Name="Combat01" ID="{D36F94CB-5898-44DC-917B-1E6F1732CAE8}" WorkUnitID="{E7A64BD7-3631-45F4-BCA1-DFCE3FEB6E4E}"/>
 								</Reference>
 							</ReferenceList>
 						</Action>
@@ -19,7 +19,7 @@
 						<Action Name="" ID="{43F54B0D-0ACF-4349-A0D8-FF9EED2DADCC}" ShortID="921330566">
 							<ReferenceList>
 								<Reference Name="Target">
-									<ObjectRef Name="Combat01 Switch" ID="{0EC632CE-8799-4FA9-8317-C38E1E40CEF7}" WorkUnitID="{E7A64BD7-3631-45F4-BCA1-DFCE3FEB6E4E}"/>
+									<ObjectRef Name="Combat01 Intensity Switch" ID="{0EC632CE-8799-4FA9-8317-C38E1E40CEF7}" WorkUnitID="{E7A64BD7-3631-45F4-BCA1-DFCE3FEB6E4E}"/>
 								</Reference>
 							</ReferenceList>
 						</Action>

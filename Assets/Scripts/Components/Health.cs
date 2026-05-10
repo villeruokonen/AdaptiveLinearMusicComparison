@@ -11,6 +11,8 @@ public class Health : NetworkBehaviour, IDamageable
 
     public bool IsDead => _deadNV.Value;
 
+    public int MaxHealth => _maxHealth;
+
     public int CurrentHealth
     {
         get => _healthNV.Value;
@@ -24,8 +26,11 @@ public class Health : NetworkBehaviour, IDamageable
     }
 
     [SerializeField] private int _maxHealth = 100;
+    [SerializeField] private float _healthPerRound = 0.15f;
 
     [SerializeField] private float _minDamageInterval = 0.5f;
+
+    private int _baseMaxHealth;
 
     private NetworkVariable<bool> _deadNV = new(false);
 
@@ -34,6 +39,11 @@ public class Health : NetworkBehaviour, IDamageable
     private float _damageIntervalTimer;
 
     private bool _canTakeDamage = true;
+
+    private void Awake()
+    {
+        _baseMaxHealth = _maxHealth;
+    }
 
     public override void OnNetworkSpawn()
     {
@@ -100,5 +110,12 @@ public class Health : NetworkBehaviour, IDamageable
     private void OnDamagedRpc()
     {
         OnDamaged.Invoke();
+    }
+
+    public void Initialize(int round)
+    {
+        int effectiveRound = Mathf.Max(1, round);
+        float healthMultiplier = 1f + _healthPerRound * (effectiveRound - 1);
+        _maxHealth = Mathf.Max(1, Mathf.RoundToInt(_baseMaxHealth * healthMultiplier));
     }
 }

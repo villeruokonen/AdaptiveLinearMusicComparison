@@ -66,6 +66,7 @@ public class Player : NetworkBehaviour, IEnemyTargetable
         if (IsLocalPlayer)
         {
             _hud.DamageEffect.ShowDamageFlash();
+            _hud.Healthbar.value = (float)_health.CurrentHealth / _health.MaxHealth;
         }
     }
 }
