@@ -1,0 +1,48 @@
+{
+ "SoundBanksInfo": {
+  "Platform": "Windows",
+  "BasePlatform": "Windows",
+  "SchemaVersion": "16",
+  "SoundBankVersion": "172",
+  "SoundBanks": [
+   {
+    "Id": "3602388641",
+    "Type": "Event",
+    "GUID": "{E6EA6480-D1EA-4D4B-B7AB-339D71A52207}",
+    "Language": "SFX",
+    "Hash": "{673C637E-1C06-4FDB-D37C-71EA69126956}",
+    "ObjectPath": "Play_Combat01_Linear_01",
+    "ShortName": "Play_Combat01_Linear_01",
+    "Path": "Event/Play_Combat01_Linear_01.bnk",
+    "Media": [
+     {
+      "Id": "295271239",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "Combat01_Linear.wav",
+      "Path": "Media/295271239.wem",
+      "CachePath": "2A/{2AB3FC69-26B8-7A48-5CF4-985A95897C07}.wem"
+     }
+    ],
+    "Events": [
+     {
+      "Id": "3602388641",
+      "Name": "Play_Combat01_Linear_01",
+      "ObjectPath": "\\Events\\Default Work Unit\\Play_Combat01_Linear_01",
+      "GUID": "{E6EA6480-D1EA-4D4B-B7AB-339D71A52207}",
+      "DurationType": "OneShot",
+      "DurationMin": "202.66667",
+      "DurationMax": "202.66667",
+      "MediaRefs": [
+       {
+        "Id": "295271239"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "FileHash": "{B627CDB4-E07E-F55A-FFE8-91D7F6DE8FB6}"
+ }
+}

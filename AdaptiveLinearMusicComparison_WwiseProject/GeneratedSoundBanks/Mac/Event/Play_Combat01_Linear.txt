@@ -1,0 +1,3 @@
+Event	ID	Name			Wwise Object Path	Notes
+	4256888453	Play_Combat01_Linear			\Music Events\Play_Combat01_Linear	
+

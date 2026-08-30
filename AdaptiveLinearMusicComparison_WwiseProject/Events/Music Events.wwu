@@ -8,7 +8,7 @@
 						<Action Name="" ID="{DCE0722F-8AD7-4286-92AE-39BC8CA100F7}" ShortID="794635047">
 							<ReferenceList>
 								<Reference Name="Target">
-									<ObjectRef Name="Combat01" ID="{D36F94CB-5898-44DC-917B-1E6F1732CAE8}" WorkUnitID="{E7A64BD7-3631-45F4-BCA1-DFCE3FEB6E4E}"/>
+									<ObjectRef Name="Combat01 Playlist" ID="{D36F94CB-5898-44DC-917B-1E6F1732CAE8}" WorkUnitID="{E7A64BD7-3631-45F4-BCA1-DFCE3FEB6E4E}"/>
 								</Reference>
 							</ReferenceList>
 						</Action>
@@ -20,6 +20,17 @@
 							<ReferenceList>
 								<Reference Name="Target">
 									<ObjectRef Name="Combat01 Intensity Switch" ID="{0EC632CE-8799-4FA9-8317-C38E1E40CEF7}" WorkUnitID="{E7A64BD7-3631-45F4-BCA1-DFCE3FEB6E4E}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Play_Combat01_Linear" ID="{D9D9F257-E68A-44BF-B664-DAC07CF8676B}">
+					<ChildrenList>
+						<Action Name="" ID="{627EAB4E-778E-42E6-ADD0-120F7F90A10A}" ShortID="148071766">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Combat01_Linear" ID="{0415F6FF-8918-4AE6-A9D5-485ECBC6ED90}" WorkUnitID="{E7A64BD7-3631-45F4-BCA1-DFCE3FEB6E4E}"/>
 								</Reference>
 							</ReferenceList>
 						</Action>

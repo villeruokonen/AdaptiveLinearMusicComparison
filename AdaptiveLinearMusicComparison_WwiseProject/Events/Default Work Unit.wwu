@@ -1,6 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <WwiseDocument Type="WorkUnit" ID="{1A0CBF27-AF98-444D-83CF-5FDC46F36261}" SchemaVersion="133">
 	<Events>
-		<WorkUnit Name="Default Work Unit" ID="{1A0CBF27-AF98-444D-83CF-5FDC46F36261}" PersistMode="Standalone"/>
+		<WorkUnit Name="Default Work Unit" ID="{1A0CBF27-AF98-444D-83CF-5FDC46F36261}" PersistMode="Standalone">
+			<ChildrenList>
+				<Event Name="Play_Combat01_Linear_01" ID="{E6EA6480-D1EA-4D4B-B7AB-339D71A52207}">
+					<ChildrenList>
+						<Action Name="" ID="{D2ED409A-9980-43E7-A725-A0CDBB8B07B3}" ShortID="345713455">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Combat01_Linear" ID="{0415F6FF-8918-4AE6-A9D5-485ECBC6ED90}" WorkUnitID="{E7A64BD7-3631-45F4-BCA1-DFCE3FEB6E4E}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+			</ChildrenList>
+		</WorkUnit>
 	</Events>
 </WwiseDocument>

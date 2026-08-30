@@ -10,7 +10,7 @@
     "Type": "Event",
     "GUID": "{85DBCDEF-B942-4FC4-92BB-DD35B30848B6}",
     "Language": "SFX",
-    "Hash": "{F0F6D025-A5BE-BAC0-7C27-0A30D399189B}",
+    "Hash": "{087B200A-2879-744E-D808-9EAC65D099EE}",
     "ObjectPath": "Play_Combat01_Horizontal",
     "ShortName": "Play_Combat01_Horizontal",
     "Path": "Event/Play_Combat01_Horizontal.bnk",
@@ -369,6 +369,6 @@
     ]
    }
   ],
-  "FileHash": "{50B2C5E0-873F-6571-C380-3CFB0516C8FA}"
+  "FileHash": "{601369FE-54D6-B87F-1008-4B720090F90E}"
  }
 }

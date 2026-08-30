@@ -16,6 +16,8 @@ namespace AK
         static const AkUniqueID PLAY_BIGENEMY_DEATH = 2979729747U;
         static const AkUniqueID PLAY_BIGENEMY_TAKEDAMAGE = 1172946693U;
         static const AkUniqueID PLAY_COMBAT01_HORIZONTAL = 931963870U;
+        static const AkUniqueID PLAY_COMBAT01_LINEAR = 4256888453U;
+        static const AkUniqueID PLAY_COMBAT01_LINEAR_01 = 3602388641U;
         static const AkUniqueID PLAY_COMBAT01_VERTICAL = 189452324U;
         static const AkUniqueID PLAY_ENEMY_DEATH = 3046156865U;
         static const AkUniqueID PLAY_ENEMY_TAKEDAMAGE = 2196381583U;
