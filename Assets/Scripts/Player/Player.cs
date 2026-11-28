@@ -1,5 +1,3 @@
-using System;
-using Unity.Netcode;
 using UnityEngine;
 
 [RequireComponent(typeof(PlayerController), typeof(WeaponController), typeof(Health))]

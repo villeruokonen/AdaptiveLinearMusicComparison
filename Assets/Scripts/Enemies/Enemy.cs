@@ -1,5 +1,3 @@
-using Unity.Netcode;
-using Unity.Netcode.Components;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -22,7 +20,6 @@ public class Enemy : MonoBehaviour
     private int _combatIntensityWeight = 1;
 
     private EnemyTargeting _targeting;
-    private EnemyNavigation _navigation;
     private EnemyMovement _movement;
     private MeleeAttack _attack;
     private Health _health;
@@ -41,9 +38,6 @@ public class Enemy : MonoBehaviour
 
         if (!_movement)
             _movement = GetComponent<EnemyMovement>();
-
-        if (!_navigation)
-            _navigation = GetComponent<EnemyNavigation>();
 
         if (!_targeting)
             _targeting = GetComponent<EnemyTargeting>();

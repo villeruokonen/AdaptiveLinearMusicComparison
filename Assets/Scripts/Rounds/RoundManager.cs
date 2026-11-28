@@ -1,5 +1,4 @@
 using System.Collections;
-using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -7,11 +6,7 @@ public class RoundManager : MonoBehaviour
 {
     public int RoundNumber { get; private set; } = 1;
 
-    public int NumLivingEnemies => _spawner.GetNumLivingEnemies();
-
     public int NumLivingEnemiesForIntensity => _spawner.GetNumLivingEnemiesForIntensity();
-
-    private readonly NetworkVariable<int> _roundNumberNV = new(1);
 
     [SerializeField] private SpawnerManager _spawner;
 

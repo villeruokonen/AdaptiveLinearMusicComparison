@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 
 namespace Game.Audio
@@ -17,24 +16,11 @@ namespace Game.Audio
 
         private uint _playingId;
 
-        private AkAudioListener _listener;
-
         private void Awake()
         {
             if (_responsibleObject)
                 AkUnitySoundEngine.RegisterGameObj(_responsibleObject);
             else AkUnitySoundEngine.RegisterGameObj(gameObject);
-        }
-
-        private GameObject GetListenerObject()
-        {
-            if (_listener == null)
-                _listener = FindFirstObjectByType<AkAudioListener>();
-
-            if (_listener != null)
-                return _listener.gameObject;
-
-            return null;
         }
 
         public void Play()

@@ -1,6 +1,9 @@
 using UnityEngine;
 using System.Collections;
 
+/// <summary>
+/// Manages combat music intensity based on how many enemies are alive etc
+/// </summary>
 public class CombatMusicManager : MonoBehaviour
 {
     enum MusicIntensity : byte
@@ -24,8 +27,6 @@ public class CombatMusicManager : MonoBehaviour
     [SerializeField, Range(0f, 1f)] private float _mediumThreshold = 0.35f;
     [SerializeField, Range(0f, 1f)] private float _highThreshold = 0.7f;
     [SerializeField, Min(1)] private int _maxEnemiesForIntensity = 6;
-
-    private static readonly WaitForSeconds _fallbackUpdateInterval = new WaitForSeconds(0.25f);
 
     private Coroutine _intensityRoutine;
     private MusicIntensity? _currentIntensity;
@@ -61,9 +62,7 @@ public class CombatMusicManager : MonoBehaviour
 
     private IEnumerator UpdateIntensityRoutine()
     {
-        WaitForSeconds updateWait = _intensityUpdateInterval > 0f
-            ? new WaitForSeconds(_intensityUpdateInterval)
-            : _fallbackUpdateInterval;
+        WaitForSeconds updateWait = new(_intensityUpdateInterval);
 
         while (true)
         {
@@ -86,28 +85,26 @@ public class CombatMusicManager : MonoBehaviour
 
         if (livingEnemies == 0)
         {
-            // All enemies dead -> force out of combat and reset hysteresis
+            // All enemies dead, exit combat and clear hysteresis
             _growthRound = -1;
             _maxIntensityThisRound = MusicIntensity.OutOfCombat;
             ApplyIntensity(MusicIntensity.OutOfCombat);
             return;
         }
 
-        // Intensity now based on absolute living enemy count, not expected total.
+        // get next intensity from enemy count
         float combatPressure = Mathf.Clamp01((float)livingEnemies / Mathf.Max(1, _maxEnemiesForIntensity));
         MusicIntensity nextIntensity = EvaluateIntensity(combatPressure, _roundManager.RoundNumber);
 
         int currentRound = _roundManager.RoundNumber;
 
-        // If we've entered a new round, start hysteresis from the current
-        // applied intensity so intensity won't decrease during this round.
+        // entered new round, keep intensity at current level and then go from there
         if (_growthRound != currentRound)
         {
             _growthRound = currentRound;
             _maxIntensityThisRound = _currentIntensity ?? MusicIntensity.Low;
         }
 
-        // Allow intensity to grow within the round, but prevent decreases.
         MusicIntensity allowedIntensity = nextIntensity;
         if (_maxIntensityThisRound < nextIntensity)
         {
@@ -123,7 +120,7 @@ public class CombatMusicManager : MonoBehaviour
 
     private MusicIntensity EvaluateIntensity(float combatPressure, int round)
     {
-        // Later rounds stay more energetic even when the enemy count dips.
+        // Later rounds are considered more intense
         float roundBonus = Mathf.Min(0.15f, Mathf.Max(0, round - 1) * 0.01f);
         float intensityScore = combatPressure + roundBonus;
 
